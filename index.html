@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wall4K – Hình nền 4K miễn phí</title>
+<style>
+:root{
+  --bg:#0b0e14; --bg2:#11141d; --card:#161a26; --border:#232838;
+  --text:#e8eaf2; --muted:#8b93a7; --accent:#6c8cff; --accent2:#a06cff;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
+body{background:var(--bg);color:var(--text);min-height:100vh}
+header{position:sticky;top:0;z-index:50;background:rgba(11,14,20,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav{max-width:1400px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font-size:22px;font-weight:800;letter-spacing:.5px;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.logo span{font-size:10px;vertical-align:super;background:none;-webkit-text-fill-color:var(--muted);color:var(--muted);font-weight:500}
+.search{flex:1;min-width:220px;display:flex;background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.search input{flex:1;background:none;border:none;outline:none;color:var(--text);padding:11px 16px;font-size:15px}
+.search button{background:var(--accent);border:none;color:#fff;padding:0 20px;cursor:pointer;font-weight:600;font-size:15px;transition:.2s}
+.search button:hover{background:#5674e8}
+.hero{max-width:1400px;margin:0 auto;padding:44px 20px 8px;text-align:center}
+.hero h1{font-size:clamp(26px,4vw,42px);font-weight:800}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);margin-top:10px;font-size:15px}
+.chips{max-width:1400px;margin:22px auto 0;padding:0 20px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.chip{background:var(--card);border:1px solid var(--border);color:var(--muted);padding:8px 18px;border-radius:999px;cursor:pointer;font-size:14px;transition:.2s;user-select:none}
+.chip:hover{border-color:var(--accent);color:var(--text)}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.grid{max-width:1400px;margin:26px auto 60px;padding:0 20px;columns:4 280px;column-gap:16px}
+.card{break-inside:avoid;margin-bottom:16px;background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;cursor:pointer;position:relative;animation:fade .4s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card img{width:100%;display:block;background:#000;transition:transform .4s ease}
+.card:hover img{transform:scale(1.04)}
+.card .info{position:absolute;inset:auto 0 0 0;padding:28px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.85));opacity:0;transition:.25s}
+.card:hover .info{opacity:1}
+.card .info b{font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .info span{font-size:11px;color:#c9cede}
+.badge{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);color:#fff;font-size:11px;font-weight:700;padding:4px 9px;border-radius:8px}
+.fav{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.55);border:none;color:#fff;font-size:17px;width:34px;height:34px;border-radius:10px;cursor:pointer;transition:.2s}
+.fav:hover{transform:scale(1.15)}
+.fav.on{color:#ff5c7a}
+.empty{max-width:1400px;margin:40px auto;padding:0 20px;text-align:center;color:var(--muted);grid-column:1/-1}
+/* Modal */
+.modal{position:fixed;inset:0;background:rgba(5,7,11,.92);backdrop-filter:blur(8px);z-index:100;display:none;align-items:center;justify-content:center;padding:24px}
+.modal.open{display:flex;animation:fade .25s ease}
+.modal img{max-width:100%;max-height:78vh;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.mbox{max-width:960px;width:100%}
+.mbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;flex-wrap:wrap;background:var(--card);border:1px solid var(--border);padding:12px 16px;border-radius:14px}
+.mbar b{font-size:15px}
+.mbar small{color:var(--muted);display:block}
+.btns{display:flex;gap:10px}
+.btn{border:none;padding:10px 20px;border-radius:10px;font-weight:600;font-size:14px;cursor:pointer;transition:.2s;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.p{background:var(--accent);color:#fff}.btn.p:hover{background:#5674e8}
+.btn.g{background:var(--bg2);color:var(--text);border:1px solid var(--border)}.btn.g:hover{border-color:var(--muted)}
+.close{position:absolute;top:18px;right:22px;background:rgba(255,255,255,.1);border:none;color:#fff;font-size:22px;width:42px;height:42px;border-radius:12px;cursor:pointer}
+.close:hover{background:rgba(255,255,255,.22)}
+footer{border-top:1px solid var(--border);text-align:center;color:var(--muted);font-size:13px;padding:24px}
+.spin{width:36px;height:36px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:sp 0.8s linear infinite;margin:60px auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+<base target="_blank">
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/cookieconsent@3/build/cookieconsent.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/cookieconsent@3/build/cookieconsent.min.js" data-cfasync="false"></script>
+<script>
+window.addEventListener("load", function(){
+window.cookieconsent.initialise({
+  "palette": {
+    "popup": { "background": "#161a26", "text": "#e8eaf2" },
+    "button": { "background": "#6c8cff" }
+  },
+  "content": { "message": "Trang web này sử dụng cookie để đảm bảo bạn có trải nghiệm tốt nhất.", "dismiss": "Đã hiểu!", "link": "Tìm hiểu thêm", "href": "/privacy.html" }
+})});
+</script>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">WALL<span>4K</span></div>
+    <div class="search">
+      <input id="q" placeholder="Tìm hình nền: thiên nhiên, anime, vũ trụ...">
+      <button onclick="load()">Tìm</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>Hình nền <em>4K miễn phí</em> cho mọi thiết bị</h1>
+  <p>Hàng ngàn hình nền chất lượng cao • Tải về không giới hạn • Không watermark</p>
+</section>
+
+<div class="chips" id="chips"></div>
+<div class="grid" id="grid"></div>
+<div class="empty" id="empty" style="display:none">Không tìm thấy hình nền nào 😢</div>
+
+<div class="modal" id="modal">
+  <button class="close" onclick="closeModal()">✕</button>
+  <div class="mbox">
+    <img id="mimg" src="" alt="">
+    <div class="mbar">
+      <div><b id="mtitle"></b><small id="mres"></small></div>
+      <div class="btns">
+        <a class="btn g" id="mopen" target="_blank" rel="noopener">🔗 Mở ảnh gốc</a>
+        <a class="btn p" id="mdl" download>⬇ Tải 4K</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div style="margin-bottom: 12px;">
+    <a href="privacy.html" style="color:var(--muted);text-decoration:none;margin:0 10px;">Privacy Policy</a>
+    <a href="terms.html" style="color:var(--muted);text-decoration:none;margin:0 10px;">Terms of Service</a>
+    <a href="contact.html" style="color:var(--muted);text-decoration:none;margin:0 10px;">Contact Us</a>
+    <a href="dmca.html" style="color:var(--muted);text-decoration:none;margin:0 10px;">DMCA</a>
+  </div>
+  WALL4K © 2026 – Hình nền từ Wallhaven (CC) & nguồn mở • Miễn phí 100%
+</footer>
+
+<script>
+const CATS = [
+  {n:'Tất cả', q:''},
+  {n:'Thiên nhiên', q:'nature landscape'},
+  {n:'Hiện tượng', q:'Hiện tượng volcano storm eclipse lightning'},
+  {n:'Huyền bí', q:'Huyền bí mystery magical fantasy'},
+  {n:'Anime', q:'anime'},
+  {n:'Vũ trụ', q:'space galaxy nebula'},
+  {n:'Thành phố', q:'city night'},
+  {n:'Tối giản', q:'minimalist'},
+  {n:'Trừu tượng', q:'abstract dark'},
+  {n:'Game', q:'cyberpunk game'},
+  {n:'Siêu xe', q:'Siêu xe supercar car'},
+  {n:'Yêu thích', q:'__fav'}
+];
+const IMGS={
+  w01: 'images/w01.jpg',
+  w02: 'images/w02.jpg',
+  w03: 'images/w03.jpg',
+  w04: 'images/w04.jpg',
+  w05: 'images/w05.jpg',
+  w06: 'images/w06.jpg',
+  w07: 'images/w07.jpg',
+  w08: 'images/w08.jpg',
+  w09: 'images/w09.jpg',
+  w10: 'images/w10.jpg',
+  w11: 'images/w11.jpg',
+  w12: 'images/w12.jpg',
+  w13: 'images/w13.jpg',
+  w14: 'images/w14.jpg',
+  w15: 'images/w15.jpg',
+  w16: 'images/w16.jpg',
+  w17: 'images/w17.jpg',
+  w18: 'images/w18.jpg',
+  w19: 'images/w19.jpg',
+  w20: 'images/w20.jpg',
+  w21: 'images/w21.jpg',
+  w22: 'images/w22.jpg',
+  w23: 'images/w23.jpg',
+  w24: 'images/w24.jpg',
+  w25: 'images/w25.jpg',
+  w26: 'images/w26.jpg',
+  w27: 'images/w27.jpg',
+  w28: 'images/w28.jpg',
+  w29: 'images/w29.jpg',
+  w30: 'images/w30.jpg',
+  w31: 'images/w31.jpg',
+  w32: 'images/w32.jpg',
+  w33: 'images/w33.jpg',
+  w34: 'images/w34.jpg',
+  w35: 'images/w35.jpg',
+  w36: 'images/w36.jpg',
+  w37: 'images/w37.jpg',
+  w38: 'images/w38.jpg',
+  w39: 'images/w39.jpg',
+  w40: 'images/w40.jpg',
+  w41: 'images/w41.jpg',
+  w42: 'images/w42.jpg',
+  w43: 'images/w43.jpg',
+  w44: 'images/w44.jpg',
+  w45: 'images/w45.jpg',
+  w46: 'images/w46.jpg',
+  w47: 'images/w47.jpg',
+  w48: 'images/w48.jpg',
+  w49: 'images/w49.jpg',
+  w50: 'images/w50.jpg',
+  w51: 'images/w51.jpg'
+};
+
+const LOCAL=[
+ {t:'Anime 9mopgk', u:'https://th.wallhaven.cc/lg/9m/9mopgk.jpg', fu:'https://w.wallhaven.cc/full/9m/wallhaven-9mopgk.png', r:'1920x1192', c:'Anime'},
+ {t:'Anime 0j5jrm', u:'https://th.wallhaven.cc/lg/0j/0j5jrm.jpg', fu:'https://w.wallhaven.cc/full/0j/wallhaven-0j5jrm.jpg', r:'1600x1200', c:'Anime'},
+ {t:'Anime 85xyo1', u:'https://th.wallhaven.cc/lg/85/85xyo1.jpg', fu:'https://w.wallhaven.cc/full/85/wallhaven-85xyo1.jpg', r:'3840x2160', c:'Anime'},
+ {t:'Anime weoo2x', u:'https://th.wallhaven.cc/lg/we/weoo2x.jpg', fu:'https://w.wallhaven.cc/full/we/wallhaven-weoo2x.jpg', r:'7680x4320', c:'Anime'},
+ {t:'Anime gjeyoe', u:'https://th.wallhaven.cc/lg/gj/gjeyoe.jpg', fu:'https://w.wallhaven.cc/full/gj/wallhaven-gjeyoe.jpg', r:'2048x1152', c:'Anime'},
+ {t:'Anime g7pwre', u:'https://th.wallhaven.cc/lg/g7/g7pwre.jpg', fu:'https://w.wallhaven.cc/full/g7/wallhaven-g7pwre.png', r:'3616x3824', c:'Anime'},
+ {t:'Anime 0j1rxm', u:'https://th.wallhaven.cc/lg/0j/0j1rxm.jpg', fu:'https://w.wallhaven.cc/full/0j/wallhaven-0j1rxm.jpg', r:'2374x1771', c:'Anime'},
+ {t:'Anime k9k6rq', u:'https://th.wallhaven.cc/lg/k9/k9k6rq.jpg', fu:'https://w.wallhaven.cc/full/k9/wallhaven-k9k6rq.jpg', r:'1920x1130', c:'Anime'},
+ {t:'Anime x16z3o', u:'https://th.wallhaven.cc/lg/x1/x16z3o.jpg', fu:'https://w.wallhaven.cc/full/x1/wallhaven-x16z3o.jpg', r:'1500x1060', c:'Anime'},
+ {t:'Anime 722oq9', u:'https://th.wallhaven.cc/lg/72/722oq9.jpg', fu:'https://w.wallhaven.cc/full/72/wallhaven-722oq9.jpg', r:'2560x1440', c:'Anime'},
+ {t:'Anime zyxoww', u:'https://th.wallhaven.cc/lg/zy/zyxoww.jpg', fu:'https://w.wallhaven.cc/full/zy/wallhaven-zyxoww.jpg', r:'1920x1080', c:'Anime'},
+ {t:'Anime 3l9yk3', u:'https://th.wallhaven.cc/lg/3l/3l9yk3.jpg', fu:'https://w.wallhaven.cc/full/3l/wallhaven-3l9yk3.jpg', r:'1447x2039', c:'Anime'},
+ {t:'Anime k778m1', u:'https://th.wallhaven.cc/lg/k7/k778m1.jpg', fu:'https://w.wallhaven.cc/full/k7/wallhaven-k778m1.png', r:'1560x2515', c:'Anime'},
+ {t:'Anime dpgr5l', u:'https://th.wallhaven.cc/lg/dp/dpgr5l.jpg', fu:'https://w.wallhaven.cc/full/dp/wallhaven-dpgr5l.jpg', r:'1920x1411', c:'Anime'},
+ {t:'Anime lmykjy', u:'https://th.wallhaven.cc/lg/lm/lmykjy.jpg', fu:'https://w.wallhaven.cc/full/lm/wallhaven-lmykjy.jpg', r:'3000x1703', c:'Anime'},
+ {t:'Anime zx5ozj', u:'https://th.wallhaven.cc/lg/zx/zx5ozj.jpg', fu:'https://w.wallhaven.cc/full/zx/wallhaven-zx5ozj.jpg', r:'1500x980', c:'Anime'},
+ {t:'Anime x83kz3', u:'https://th.wallhaven.cc/lg/x8/x83kz3.jpg', fu:'https://w.wallhaven.cc/full/x8/wallhaven-x83kz3.jpg', r:'1714x1200', c:'Anime'},
+ {t:'Anime vmd8yl', u:'https://th.wallhaven.cc/lg/vm/vmd8yl.jpg', fu:'https://w.wallhaven.cc/full/vm/wallhaven-vmd8yl.jpg', r:'1920x1200', c:'Anime'},
+ {t:'Anime nk1r16', u:'https://th.wallhaven.cc/lg/nk/nk1r16.jpg', fu:'https://w.wallhaven.cc/full/nk/wallhaven-nk1r16.jpg', r:'2443x1707', c:'Anime'},
+ {t:'Anime ey8x3r', u:'https://th.wallhaven.cc/lg/ey/ey8x3r.jpg', fu:'https://w.wallhaven.cc/full/ey/wallhaven-ey8x3r.png', r:'1350x1350', c:'Anime'},
+ {t:'Anime zx6yxg', u:'https://th.wallhaven.cc/lg/zx/zx6yxg.jpg', fu:'https://w.wallhaven.cc/full/zx/wallhaven-zx6yxg.jpg', r:'1600x900', c:'Anime'},
+ {t:'Anime 1jxq7w', u:'https://th.wallhaven.cc/lg/1j/1jxq7w.jpg', fu:'https://w.wallhaven.cc/full/1j/wallhaven-1jxq7w.jpg', r:'1920x1200', c:'Anime'},
+ {t:'Anime 397wr3', u:'https://th.wallhaven.cc/lg/39/397wr3.jpg', fu:'https://w.wallhaven.cc/full/39/wallhaven-397wr3.jpg', r:'2560x1440', c:'Anime'},
+ {t:'Anime p83wk3', u:'https://th.wallhaven.cc/lg/p8/p83wk3.jpg', fu:'https://w.wallhaven.cc/full/p8/wallhaven-p83wk3.jpg', r:'2150x3301', c:'Anime'},
+ {t:'Anime w8rx8p', u:'https://th.wallhaven.cc/lg/w8/w8rx8p.jpg', fu:'https://w.wallhaven.cc/full/w8/wallhaven-w8rx8p.jpg', r:'1440x900', c:'Anime'},
+ {t:'Anime gj9q1l', u:'https://th.wallhaven.cc/lg/gj/gj9q1l.jpg', fu:'https://w.wallhaven.cc/full/gj/wallhaven-gj9q1l.jpg', r:'1640x2400', c:'Anime'},
+ {t:'Anime wqrk8r', u:'https://th.wallhaven.cc/lg/wq/wqrk8r.jpg', fu:'https://w.wallhaven.cc/full/wq/wallhaven-wqrk8r.jpg', r:'3000x4000', c:'Anime'},
+ {t:'Anime n656gw', u:'https://th.wallhaven.cc/lg/n6/n656gw.jpg', fu:'https://w.wallhaven.cc/full/n6/wallhaven-n656gw.jpg', r:'1920x1200', c:'Anime'},
+ {t:'Anime 1j9wd3', u:'https://th.wallhaven.cc/lg/1j/1j9wd3.jpg', fu:'https://w.wallhaven.cc/full/1j/wallhaven-1j9wd3.png', r:'1920x1080', c:'Anime'},
+ {t:'Anime v9dl1m', u:'https://th.wallhaven.cc/lg/v9/v9dl1m.jpg', fu:'https://w.wallhaven.cc/full/v9/wallhaven-v9dl1m.jpg', r:'2048x1453', c:'Anime'},
+ {t:'Anime p92m3p', u:'https://th.wallhaven.cc/lg/p9/p92m3p.jpg', fu:'https://w.wallhaven.cc/full/p9/wallhaven-p92m3p.jpg', r:'2048x1458', c:'Anime'},
+ {t:'Anime 83o9z2', u:'https://th.wallhaven.cc/lg/83/83o9z2.jpg', fu:'https://w.wallhaven.cc/full/83/wallhaven-83o9z2.png', r:'2000x1152', c:'Anime'},
+ {t:'Anime g7zxk3', u:'https://th.wallhaven.cc/lg/g7/g7zxk3.jpg', fu:'https://w.wallhaven.cc/full/g7/wallhaven-g7zxk3.jpg', r:'4096x2545', c:'Anime'},
+ {t:'Anime 0q2ye5', u:'https://th.wallhaven.cc/lg/0q/0q2ye5.jpg', fu:'https://w.wallhaven.cc/full/0q/wallhaven-0q2ye5.png', r:'1440x900', c:'Anime'},
+ {t:'Anime eyz9gl', u:'https://th.wallhaven.cc/lg/ey/eyz9gl.jpg', fu:'https://w.wallhaven.cc/full/ey/wallhaven-eyz9gl.jpg', r:'1650x1010', c:'Anime'},
+ {t:'Anime 5gdjr8', u:'https://th.wallhaven.cc/lg/5g/5gdjr8.jpg', fu:'https://w.wallhaven.cc/full/5g/wallhaven-5gdjr8.png', r:'5760x3240', c:'Anime'},
+ {t:'Anime 0pzjv9', u:'https://th.wallhaven.cc/lg/0p/0pzjv9.jpg', fu:'https://w.wallhaven.cc/full/0p/wallhaven-0pzjv9.jpg', r:'5813x4081', c:'Anime'},
+ {t:'Anime ymrgrl', u:'https://th.wallhaven.cc/lg/ym/ymrgrl.jpg', fu:'https://w.wallhaven.cc/full/ym/wallhaven-ymrgrl.jpg', r:'2048x1536', c:'Anime'},
+ {t:'Anime eok38o', u:'https://th.wallhaven.cc/lg/eo/eok38o.jpg', fu:'https://w.wallhaven.cc/full/eo/wallhaven-eok38o.png', r:'3840x2160', c:'Anime'},
+ {t:'Anime 4yplol', u:'https://th.wallhaven.cc/lg/4y/4yplol.jpg', fu:'https://w.wallhaven.cc/full/4y/wallhaven-4yplol.jpg', r:'1920x1080', c:'Anime'},
+ {t:'Anime kwkord', u:'https://th.wallhaven.cc/lg/kw/kwkord.jpg', fu:'https://w.wallhaven.cc/full/kw/wallhaven-kwkord.png', r:'2160x3840', c:'Anime'},
+ {t:'Anime 3k68qv', u:'https://th.wallhaven.cc/lg/3k/3k68qv.jpg', fu:'https://w.wallhaven.cc/full/3k/wallhaven-3k68qv.jpg', r:'3507x2261', c:'Anime'},
+ {t:'Anime kw76w7', u:'https://th.wallhaven.cc/lg/kw/kw76w7.jpg', fu:'https://w.wallhaven.cc/full/kw/wallhaven-kw76w7.png', r:'1080x1902', c:'Anime'},
+ {t:'Anime gj31zd', u:'https://th.wallhaven.cc/lg/gj/gj31zd.jpg', fu:'https://w.wallhaven.cc/full/gj/wallhaven-gj31zd.png', r:'1080x1902', c:'Anime'},
+ {t:'Anime lq8y3q', u:'https://th.wallhaven.cc/lg/lq/lq8y3q.jpg', fu:'https://w.wallhaven.cc/full/lq/wallhaven-lq8y3q.png', r:'1600x900', c:'Anime'},
+ {t:'Anime r2op6m', u:'https://th.wallhaven.cc/lg/r2/r2op6m.jpg', fu:'https://w.wallhaven.cc/full/r2/wallhaven-r2op6m.png', r:'2160x3840', c:'Anime'},
+ {t:'Anime l3vz5q', u:'https://th.wallhaven.cc/lg/l3/l3vz5q.jpg', fu:'https://w.wallhaven.cc/full/l3/wallhaven-l3vz5q.jpg', r:'1920x1080', c:'Anime'},
+ {t:'Anime jx3qqm', u:'https://th.wallhaven.cc/lg/jx/jx3qqm.jpg', fu:'https://w.wallhaven.cc/full/jx/wallhaven-jx3qqm.jpg', r:'3829x2647', c:'Anime'},
+ {t:'Anime 47m7le', u:'https://th.wallhaven.cc/lg/47/47m7le.jpg', fu:'https://w.wallhaven.cc/full/47/wallhaven-47m7le.jpg', r:'1920x1200', c:'Anime'},
+ {t:'Anime 1339e1', u:'https://th.wallhaven.cc/lg/13/1339e1.jpg', fu:'https://w.wallhaven.cc/full/13/wallhaven-1339e1.jpg', r:'1600x941', c:'Anime'},
+ {t:'Anime 2kj3yg', u:'https://th.wallhaven.cc/lg/2k/2kj3yg.jpg', fu:'https://w.wallhaven.cc/full/2k/wallhaven-2kj3yg.png', r:'1920x1200', c:'Anime'},
+ {t:'Anime 2k9go6', u:'https://th.wallhaven.cc/lg/2k/2k9go6.jpg', fu:'https://w.wallhaven.cc/full/2k/wallhaven-2k9go6.png', r:'1280x1024', c:'Anime'},
+ {t:'Anime yjeqzd', u:'https://th.wallhaven.cc/lg/yj/yjeqzd.jpg', fu:'https://w.wallhaven.cc/full/yj/wallhaven-yjeqzd.jpg', r:'1920x1080', c:'Anime'},
+ {t:'Anime 8x96xk', u:'https://th.wallhaven.cc/lg/8x/8x96xk.jpg', fu:'https://w.wallhaven.cc/full/8x/wallhaven-8x96xk.jpg', r:'6613x4670', c:'Anime'},
+ {t:'Anime ox33w7', u:'https://th.wallhaven.cc/lg/ox/ox33w7.jpg', fu:'https://w.wallhaven.cc/full/ox/wallhaven-ox33w7.png', r:'1347x952', c:'Anime'},
+ {t:'Anime lqjvjy', u:'https://th.wallhaven.cc/lg/lq/lqjvjy.jpg', fu:'https://w.wallhaven.cc/full/lq/wallhaven-lqjvjy.jpg', r:'2000x1230', c:'Anime'},
+ {t:'Anime 9dm1qw', u:'https://th.wallhaven.cc/lg/9d/9dm1qw.jpg', fu:'https://w.wallhaven.cc/full/9d/wallhaven-9dm1qw.jpg', r:'8000x4500', c:'Anime'},
+ {t:'Anime 95k93k', u:'https://th.wallhaven.cc/lg/95/95k93k.jpg', fu:'https://w.wallhaven.cc/full/95/wallhaven-95k93k.jpg', r:'1132x800', c:'Anime'},
+ {t:'Anime 01wdj9', u:'https://th.wallhaven.cc/lg/01/01wdj9.jpg', fu:'https://w.wallhaven.cc/full/01/wallhaven-01wdj9.png', r:'1609x1200', c:'Anime'},
+ {t:'Anime jx91d5', u:'https://th.wallhaven.cc/lg/jx/jx91d5.jpg', fu:'https://w.wallhaven.cc/full/jx/wallhaven-jx91d5.jpg', r:'2064x1928', c:'Anime'},
+ {t:'Anime g8jer7', u:'https://th.wallhaven.cc/lg/g8/g8jer7.jpg', fu:'https://w.wallhaven.cc/full/g8/wallhaven-g8jer7.png', r:'1080x1902', c:'Anime'},
+ {t:'Anime lqmell', u:'https://th.wallhaven.cc/lg/lq/lqmell.jpg', fu:'https://w.wallhaven.cc/full/lq/wallhaven-lqmell.jpg', r:'1680x964', c:'Anime'},
+ {t:'Anime mpw1wm', u:'https://th.wallhaven.cc/lg/mp/mpw1wm.jpg', fu:'https://w.wallhaven.cc/full/mp/wallhaven-mpw1wm.jpg', r:'1920x1200', c:'Anime'},
+ {t:'Anime mdqyg9', u:'https://th.wallhaven.cc/lg/md/mdqyg9.jpg', fu:'https://w.wallhaven.cc/full/md/wallhaven-mdqyg9.jpg', r:'1920x1080', c:'Anime'},
+ {t:'Anime 8x5o82', u:'https://th.wallhaven.cc/lg/8x/8x5o82.jpg', fu:'https://w.wallhaven.cc/full/8x/wallhaven-8x5o82.jpg', r:'1920x1200', c:'Anime'},
+ {t:'Anime mdm318', u:'https://th.wallhaven.cc/lg/md/mdm318.jpg', fu:'https://w.wallhaven.cc/full/md/wallhaven-mdm318.jpg', r:'1500x2000', c:'Anime'},
+ {t:'Anime x6rgql', u:'https://th.wallhaven.cc/lg/x6/x6rgql.jpg', fu:'https://w.wallhaven.cc/full/x6/wallhaven-x6rgql.png', r:'1920x960', c:'Anime'},
+ {t:'Anime zmzy9w', u:'https://th.wallhaven.cc/lg/zm/zmzy9w.jpg', fu:'https://w.wallhaven.cc/full/zm/wallhaven-zmzy9w.png', r:'3840x2160', c:'Anime'},
+ {t:'Anime lq7vvr', u:'https://th.wallhaven.cc/lg/lq/lq7vvr.jpg', fu:'https://w.wallhaven.cc/full/lq/wallhaven-lq7vvr.png', r:'3840x2160', c:'Anime'},
+ {t:'Anime q27j17', u:'https://th.wallhaven.cc/lg/q2/q27j17.jpg', fu:'https://w.wallhaven.cc/full/q2/wallhaven-q27j17.jpg', r:'1200x1600', c:'Anime'},
+ {t:'Anime 28w6x9', u:'https://th.wallhaven.cc/lg/28/28w6x9.jpg', fu:'https://w.wallhaven.cc/full/28/wallhaven-28w6x9.jpg', r:'3000x1337', c:'Anime'},
+ {t:'Anime 475rze', u:'https://th.wallhaven.cc/lg/47/475rze.jpg', fu:'https://w.wallhaven.cc/full/47/wallhaven-475rze.jpg', r:'3688x2608', c:'Anime'},
+ {t:'Vũ trụ 28w836', u:'https://th.wallhaven.cc/lg/28/28w836.jpg', fu:'https://w.wallhaven.cc/full/28/wallhaven-28w836.png', r:'1920x1080', c:'Vũ trụ'},
+ {t:'Vũ trụ 831k3y', u:'https://th.wallhaven.cc/lg/83/831k3y.jpg', fu:'https://w.wallhaven.cc/full/83/wallhaven-831k3y.jpg', r:'1920x1080', c:'Vũ trụ'},
+ {t:'Vũ trụ 2kreyx', u:'https://th.wallhaven.cc/lg/2k/2kreyx.jpg', fu:'https://w.wallhaven.cc/full/2k/wallhaven-2kreyx.jpg', r:'2048x1376', c:'Vũ trụ'},
+ {t:'Vũ trụ l8x352', u:'https://th.wallhaven.cc/lg/l8/l8x352.jpg', fu:'https://w.wallhaven.cc/full/l8/wallhaven-l8x352.jpg', r:'2000x3000', c:'Vũ trụ'},
+ {t:'Vũ trụ oxmpwl', u:'https://th.wallhaven.cc/lg/ox/oxmpwl.jpg', fu:'https://w.wallhaven.cc/full/ox/wallhaven-oxmpwl.jpg', r:'2524x2524', c:'Vũ trụ'},
+ {t:'Vũ trụ yjkr8d', u:'https://th.wallhaven.cc/lg/yj/yjkr8d.jpg', fu:'https://w.wallhaven.cc/full/yj/wallhaven-yjkr8d.jpg', r:'1920x1080', c:'Vũ trụ'},
+ {t:'Vũ trụ 011zd1', u:'https://th.wallhaven.cc/lg/01/011zd1.jpg', fu:'https://w.wallhaven.cc/full/01/wallhaven-011zd1.jpg', r:'1920x1200', c:'Vũ trụ'},
+ {t:'Vũ trụ y8ewzk', u:'https://th.wallhaven.cc/lg/y8/y8ewzk.jpg', fu:'https://w.wallhaven.cc/full/y8/wallhaven-y8ewzk.jpg', r:'2560x1440', c:'Vũ trụ'},
+ {t:'Vũ trụ qdgx55', u:'https://th.wallhaven.cc/lg/qd/qdgx55.jpg', fu:'https://w.wallhaven.cc/full/qd/wallhaven-qdgx55.jpg', r:'1920x1080', c:'Vũ trụ'},
+ {t:'Vũ trụ 5weox9', u:'https://th.wallhaven.cc/lg/5w/5weox9.jpg', fu:'https://w.wallhaven.cc/full/5w/wallhaven-5weox9.png', r:'2160x1080', c:'Vũ trụ'},
+ {t:'Vũ trụ d65kwm', u:'https://th.wallhaven.cc/lg/d6/d65kwm.jpg', fu:'https://w.wallhaven.cc/full/d6/wallhaven-d65kwm.png', r:'2561x4435', c:'Vũ trụ'},
+ {t:'Vũ trụ vm7ve3', u:'https://th.wallhaven.cc/lg/vm/vm7ve3.jpg', fu:'https://w.wallhaven.cc/full/vm/wallhaven-vm7ve3.jpg', r:'3840x2160', c:'Vũ trụ'},
+ {t:'Vũ trụ mdzl6k', u:'https://th.wallhaven.cc/lg/md/mdzl6k.jpg', fu:'https://w.wallhaven.cc/full/md/wallhaven-mdzl6k.jpg', r:'3840x2160', c:'Vũ trụ'},
+ {t:'Vũ trụ jxmvkp', u:'https://th.wallhaven.cc/lg/jx/jxmvkp.jpg', fu:'https://w.wallhaven.cc/full/jx/wallhaven-jxmvkp.jpg', r:'4000x2198', c:'Vũ trụ'},
+ {t:'Vũ trụ p2jpo9', u:'https://th.wallhaven.cc/lg/p2/p2jpo9.jpg', fu:'https://w.wallhaven.cc/full/p2/wallhaven-p2jpo9.jpg', r:'2560x1440', c:'Vũ trụ'},
+ {t:'Vũ trụ r7o9w1', u:'https://th.wallhaven.cc/lg/r7/r7o9w1.jpg', fu:'https://w.wallhaven.cc/full/r7/wallhaven-r7o9w1.jpg', r:'1920x1200', c:'Vũ trụ'},
+ {t:'Vũ trụ k787zq', u:'https://th.wallhaven.cc/lg/k7/k787zq.jpg', fu:'https://w.wallhaven.cc/full/k7/wallhaven-k787zq.png', r:'3240x2160', c:'Vũ trụ'},
+ {t:'Vũ trụ 2klrm9', u:'https://th.wallhaven.cc/lg/2k/2klrm9.jpg', fu:'https://w.wallhaven.cc/full/2k/wallhaven-2klrm9.jpg', r:'1242x2208', c:'Vũ trụ'},
+ {t:'Vũ trụ 0wep27', u:'https://th.wallhaven.cc/lg/0w/0wep27.jpg', fu:'https://w.wallhaven.cc/full/0w/wallhaven-0wep27.jpg', r:'1600x1200', c:'Vũ trụ'},
+ {t:'Vũ trụ nzlqew', u:'https://th.wallhaven.cc/lg/nz/nzlqew.jpg', fu:'https://w.wallhaven.cc/full/nz/wallhaven-nzlqew.jpg', r:'1920x1080', c:'Vũ trụ'},
+ {t:'Vũ trụ 1j2pmg', u:'https://th.wallhaven.cc/lg/1j/1j2pmg.jpg', fu:'https://w.wallhaven.cc/full/1j/wallhaven-1j2pmg.jpg', r:'1920x1080', c:'Vũ trụ'},
+ {t:'Vũ trụ j8m8w5', u:'https://th.wallhaven.cc/lg/j8/j8m8w5.jpg', fu:'https://w.wallhaven.cc/full/j8/wallhaven-j8m8w5.jpg', r:'3840x2160', c:'Vũ trụ'},
+ {t:'Vũ trụ r2o8pw', u:'https://th.wallhaven.cc/lg/r2/r2o8pw.jpg', fu:'https://w.wallhaven.cc/full/r2/wallhaven-r2o8pw.png', r:'1920x1080', c:'Vũ trụ'},
+ {t:'Vũ trụ weowzp', u:'https://th.wallhaven.cc/lg/we/weowzp.jpg', fu:'https://w.wallhaven.cc/full/we/wallhaven-weowzp.jpg', r:'3840x2160', c:'Vũ trụ'},
+ {t:'Vũ trụ nzlqew', u:'https://th.wallhaven.cc/lg/nz/nzlqew.jpg', fu:'https://w.wallhaven.cc/full/nz/wallhaven-nzlqew.jpg', r:'1920x1080', c:'Vũ trụ'},
+ {t:'Vũ trụ nkwwr7', u:'https://th.wallhaven.cc/lg/nk/nkwwr7.jpg', fu:'https://w.wallhaven.cc/full/nk/wallhaven-nkwwr7.jpg', r:'2999x1693', c:'Vũ trụ'},
+ {t:'Vũ trụ 2kqxzg', u:'https://th.wallhaven.cc/lg/2k/2kqxzg.jpg', fu:'https://w.wallhaven.cc/full/2k/wallhaven-2kqxzg.jpg', r:'1920x1200', c:'Vũ trụ'},
+ {t:'Vũ trụ 43z12y', u:'https://th.wallhaven.cc/lg/43/43z12y.jpg', fu:'https://w.wallhaven.cc/full/43/wallhaven-43z12y.jpg', r:'1920x1200', c:'Vũ trụ'},
+ {t:'Vũ trụ r2l2gw', u:'https://th.wallhaven.cc/lg/r2/r2l2gw.jpg', fu:'https://w.wallhaven.cc/full/r2/wallhaven-r2l2gw.jpg', r:'1920x1080', c:'Vũ trụ'},
+ {t:'Vũ trụ eo889r', u:'https://th.wallhaven.cc/lg/eo/eo889r.jpg', fu:'https://w.wallhaven.cc/full/eo/wallhaven-eo889r.png', r:'5120x2880', c:'Vũ trụ'},
+ {t:'Vũ trụ 28r759', u:'https://th.wallhaven.cc/lg/28/28r759.jpg', fu:'https://w.wallhaven.cc/full/28/wallhaven-28r759.jpg', r:'1920x1080', c:'Vũ trụ'},
+ {t:'Vũ trụ 7prd2o', u:'https://th.wallhaven.cc/lg/7p/7prd2o.jpg', fu:'https://w.wallhaven.cc/full/7p/wallhaven-7prd2o.png', r:'7145x4019', c:'Vũ trụ'},
+ {t:'Vũ trụ 0q6mjl', u:'https://th.wallhaven.cc/lg/0q/0q6mjl.jpg', fu:'https://w.wallhaven.cc/full/0q/wallhaven-0q6mjl.jpg', r:'1920x1080', c:'Vũ trụ'},
+ {t:'Vũ trụ oxxv3m', u:'https://th.wallhaven.cc/lg/ox/oxxv3m.jpg', fu:'https://w.wallhaven.cc/full/ox/wallhaven-oxxv3m.jpg', r:'3840x2160', c:'Vũ trụ'},
+ {t:'Vũ trụ 6q23v7', u:'https://th.wallhaven.cc/lg/6q/6q23v7.jpg', fu:'https://w.wallhaven.cc/full/6q/wallhaven-6q23v7.jpg', r:'1920x1080', c:'Vũ trụ'},
+ {t:'Vũ trụ zxy37j', u:'https://th.wallhaven.cc/lg/zx/zxy37j.jpg', fu:'https://w.wallhaven.cc/full/zx/wallhaven-zxy37j.jpg', r:'3840x2160', c:'Vũ trụ'},
+ {t:'Vũ trụ 3k5vgd', u:'https://th.wallhaven.cc/lg/3k/3k5vgd.jpg', fu:'https://w.wallhaven.cc/full/3k/wallhaven-3k5vgd.jpg', r:'15200x9500', c:'Vũ trụ'},
+ {t:'Vũ trụ k9rkxm', u:'https://th.wallhaven.cc/lg/k9/k9rkxm.jpg', fu:'https://w.wallhaven.cc/full/k9/wallhaven-k9rkxm.jpg', r:'1600x1200', c:'Vũ trụ'},
+ {t:'Vũ trụ 4vwokp', u:'https://th.wallhaven.cc/lg/4v/4vwokp.jpg', fu:'https://w.wallhaven.cc/full/4v/wallhaven-4vwokp.jpg', r:'1920x1080', c:'Vũ trụ'},
+ {t:'Vũ trụ wq5oep', u:'https://th.wallhaven.cc/lg/wq/wq5oep.jpg', fu:'https://w.wallhaven.cc/full/wq/wallhaven-wq5oep.jpg', r:'5160x2160', c:'Vũ trụ'},
+ {t:'Vũ trụ 0qgx6d', u:'https://th.wallhaven.cc/lg/0q/0qgx6d.jpg', fu:'https://w.wallhaven.cc/full/0q/wallhaven-0qgx6d.jpg', r:'2560x1600', c:'Vũ trụ'},
+ {t:'Vũ trụ xl27lo', u:'https://th.wallhaven.cc/lg/xl/xl27lo.jpg', fu:'https://w.wallhaven.cc/full/xl/wallhaven-xl27lo.jpg', r:'1920x1080', c:'Vũ trụ'},
+ {t:'Vũ trụ eoj9qr', u:'https://th.wallhaven.cc/lg/eo/eoj9qr.jpg', fu:'https://w.wallhaven.cc/full/eo/wallhaven-eoj9qr.jpg', r:'3840x2160', c:'Vũ trụ'},
+ {t:'Vũ trụ 7p23p9', u:'https://th.wallhaven.cc/lg/7p/7p23p9.jpg', fu:'https://w.wallhaven.cc/full/7p/wallhaven-7p23p9.png', r:'1922x1081', c:'Vũ trụ'},
+ {t:'Vũ trụ 4g282e', u:'https://th.wallhaven.cc/lg/4g/4g282e.jpg', fu:'https://w.wallhaven.cc/full/4g/wallhaven-4g282e.jpg', r:'3840x2160', c:'Vũ trụ'},
+ {t:'Vũ trụ kxgvx6', u:'https://th.wallhaven.cc/lg/kx/kxgvx6.jpg', fu:'https://w.wallhaven.cc/full/kx/wallhaven-kxgvx6.jpg', r:'3840x2160', c:'Vũ trụ'},
+ {t:'Vũ trụ 95oe58', u:'https://th.wallhaven.cc/lg/95/95oe58.jpg', fu:'https://w.wallhaven.cc/full/95/wallhaven-95oe58.jpg', r:'1920x1080', c:'Vũ trụ'},
+ {t:'Vũ trụ mdyqm9', u:'https://th.wallhaven.cc/lg/md/mdyqm9.jpg', fu:'https://w.wallhaven.cc/full/md/wallhaven-mdyqm9.jpg', r:'3840x2160', c:'Vũ trụ'},
+ {t:'Thành phố 4x135v', u:'https://th.wallhaven.cc/lg/4x/4x135v.jpg', fu:'https://w.wallhaven.cc/full/4x/wallhaven-4x135v.jpg', r:'1920x1080', c:'Thành phố'},
+ {t:'Thành phố lqm6z2', u:'https://th.wallhaven.cc/lg/lq/lqm6z2.jpg', fu:'https://w.wallhaven.cc/full/lq/wallhaven-lqm6z2.jpg', r:'1280x848', c:'Thành phố'},
+ {t:'Thành phố 01yer9', u:'https://th.wallhaven.cc/lg/01/01yer9.jpg', fu:'https://w.wallhaven.cc/full/01/wallhaven-01yer9.jpg', r:'2560x1600', c:'Thành phố'},
+ {t:'Thành phố 4yxzz7', u:'https://th.wallhaven.cc/lg/4y/4yxzz7.jpg', fu:'https://w.wallhaven.cc/full/4y/wallhaven-4yxzz7.jpg', r:'1920x1080', c:'Thành phố'},
+ {t:'Thành phố 017q53', u:'https://th.wallhaven.cc/lg/01/017q53.jpg', fu:'https://w.wallhaven.cc/full/01/wallhaven-017q53.jpg', r:'2048x1152', c:'Thành phố'},
+ {t:'Thành phố 5drkk7', u:'https://th.wallhaven.cc/lg/5d/5drkk7.jpg', fu:'https://w.wallhaven.cc/full/5d/wallhaven-5drkk7.jpg', r:'2560x1440', c:'Thành phố'},
+ {t:'Thành phố pkp22e', u:'https://th.wallhaven.cc/lg/pk/pkp22e.jpg', fu:'https://w.wallhaven.cc/full/pk/wallhaven-pkp22e.jpg', r:'6750x4500', c:'Thành phố'},
+ {t:'Thành phố 4o6l7m', u:'https://th.wallhaven.cc/lg/4o/4o6l7m.jpg', fu:'https://w.wallhaven.cc/full/4o/wallhaven-4o6l7m.jpg', r:'3840x2160', c:'Thành phố'},
+ {t:'Thành phố 42vek6', u:'https://th.wallhaven.cc/lg/42/42vek6.jpg', fu:'https://w.wallhaven.cc/full/42/wallhaven-42vek6.jpg', r:'3456x2304', c:'Thành phố'},
+ {t:'Thành phố qd215r', u:'https://th.wallhaven.cc/lg/qd/qd215r.jpg', fu:'https://w.wallhaven.cc/full/qd/wallhaven-qd215r.jpg', r:'1680x1050', c:'Thành phố'},
+ {t:'Thành phố 3kz7e9', u:'https://th.wallhaven.cc/lg/3k/3kz7e9.jpg', fu:'https://w.wallhaven.cc/full/3k/wallhaven-3kz7e9.jpg', r:'2272x1704', c:'Thành phố'},
+ {t:'Thành phố 5dkmj5', u:'https://th.wallhaven.cc/lg/5d/5dkmj5.jpg', fu:'https://w.wallhaven.cc/full/5d/wallhaven-5dkmj5.jpg', r:'2560x1600', c:'Thành phố'},
+ {t:'Thành phố vgoyml', u:'https://th.wallhaven.cc/lg/vg/vgoyml.jpg', fu:'https://w.wallhaven.cc/full/vg/wallhaven-vgoyml.jpg', r:'3717x1629', c:'Thành phố'},
+ {t:'Thành phố 0jeq9q', u:'https://th.wallhaven.cc/lg/0j/0jeq9q.jpg', fu:'https://w.wallhaven.cc/full/0j/wallhaven-0jeq9q.jpg', r:'1920x1200', c:'Thành phố'},
+ {t:'Thành phố 853wqj', u:'https://th.wallhaven.cc/lg/85/853wqj.jpg', fu:'https://w.wallhaven.cc/full/85/wallhaven-853wqj.jpg', r:'4096x2731', c:'Thành phố'},
+ {t:'Thành phố 4yqxkk', u:'https://th.wallhaven.cc/lg/4y/4yqxkk.jpg', fu:'https://w.wallhaven.cc/full/4y/wallhaven-4yqxkk.jpg', r:'1920x1200', c:'Thành phố'},
+ {t:'Thành phố nmem68', u:'https://th.wallhaven.cc/lg/nm/nmem68.jpg', fu:'https://w.wallhaven.cc/full/nm/wallhaven-nmem68.jpg', r:'1920x1080', c:'Thành phố'},
+ {t:'Thành phố 8xorq2', u:'https://th.wallhaven.cc/lg/8x/8xorq2.jpg', fu:'https://w.wallhaven.cc/full/8x/wallhaven-8xorq2.jpg', r:'2048x1338', c:'Thành phố'},
+ {t:'Thành phố 47kjdo', u:'https://th.wallhaven.cc/lg/47/47kjdo.jpg', fu:'https://w.wallhaven.cc/full/47/wallhaven-47kjdo.jpg', r:'4252x2835', c:'Thành phố'},
+ {t:'Thành phố m96pky', u:'https://th.wallhaven.cc/lg/m9/m96pky.jpg', fu:'https://w.wallhaven.cc/full/m9/wallhaven-m96pky.png', r:'1700x1134', c:'Thành phố'},
+ {t:'Thành phố 6qww16', u:'https://th.wallhaven.cc/lg/6q/6qww16.jpg', fu:'https://w.wallhaven.cc/full/6q/wallhaven-6qww16.jpg', r:'2048x1365', c:'Thành phố'},
+ {t:'Thành phố mpe228', u:'https://th.wallhaven.cc/lg/mp/mpe228.jpg', fu:'https://w.wallhaven.cc/full/mp/wallhaven-mpe228.jpg', r:'3563x2375', c:'Thành phố'},
+ {t:'Thành phố nzlldw', u:'https://th.wallhaven.cc/lg/nz/nzlldw.jpg', fu:'https://w.wallhaven.cc/full/nz/wallhaven-nzlldw.jpg', r:'2048x1152', c:'Thành phố'},
+ {t:'Thành phố 8oy7dk', u:'https://th.wallhaven.cc/lg/8o/8oy7dk.jpg', fu:'https://w.wallhaven.cc/full/8o/wallhaven-8oy7dk.jpg', r:'8000x4500', c:'Thành phố'},
+ {t:'Thành phố 0j1w1y', u:'https://th.wallhaven.cc/lg/0j/0j1w1y.jpg', fu:'https://w.wallhaven.cc/full/0j/wallhaven-0j1w1y.jpg', r:'2560x1600', c:'Thành phố'},
+ {t:'Thành phố 0wgxeq', u:'https://th.wallhaven.cc/lg/0w/0wgxeq.jpg', fu:'https://w.wallhaven.cc/full/0w/wallhaven-0wgxeq.jpg', r:'1500x1061', c:'Thành phố'},
+ {t:'Thành phố 48xj5o', u:'https://th.wallhaven.cc/lg/48/48xj5o.jpg', fu:'https://w.wallhaven.cc/full/48/wallhaven-48xj5o.jpg', r:'1920x1200', c:'Thành phố'},
+ {t:'Thành phố 01r6ow', u:'https://th.wallhaven.cc/lg/01/01r6ow.jpg', fu:'https://w.wallhaven.cc/full/01/wallhaven-01r6ow.jpg', r:'1920x1080', c:'Thành phố'},
+ {t:'Thành phố 49o5jw', u:'https://th.wallhaven.cc/lg/49/49o5jw.jpg', fu:'https://w.wallhaven.cc/full/49/wallhaven-49o5jw.jpg', r:'1920x1200', c:'Thành phố'},
+ {t:'Thành phố 5wwpy8', u:'https://th.wallhaven.cc/lg/5w/5wwpy8.jpg', fu:'https://w.wallhaven.cc/full/5w/wallhaven-5wwpy8.jpg', r:'3840x2160', c:'Thành phố'},
+ {t:'Thành phố 0jeq9q', u:'https://th.wallhaven.cc/lg/0j/0jeq9q.jpg', fu:'https://w.wallhaven.cc/full/0j/wallhaven-0jeq9q.jpg', r:'1920x1200', c:'Thành phố'},
+ {t:'Thành phố 45ymv3', u:'https://th.wallhaven.cc/lg/45/45ymv3.jpg', fu:'https://w.wallhaven.cc/full/45/wallhaven-45ymv3.png', r:'1680x1050', c:'Thành phố'},
+ {t:'Thành phố 49kwex', u:'https://th.wallhaven.cc/lg/49/49kwex.jpg', fu:'https://w.wallhaven.cc/full/49/wallhaven-49kwex.jpg', r:'1680x1050', c:'Thành phố'},
+ {t:'Thành phố o58r39', u:'https://th.wallhaven.cc/lg/o5/o58r39.jpg', fu:'https://w.wallhaven.cc/full/o5/wallhaven-o58r39.jpg', r:'1920x1010', c:'Thành phố'},
+ {t:'Thành phố 0qxqod', u:'https://th.wallhaven.cc/lg/0q/0qxqod.jpg', fu:'https://w.wallhaven.cc/full/0q/wallhaven-0qxqod.jpg', r:'5184x3456', c:'Thành phố'},
+ {t:'Thành phố m9mgx9', u:'https://th.wallhaven.cc/lg/m9/m9mgx9.jpg', fu:'https://w.wallhaven.cc/full/m9/wallhaven-m9mgx9.jpg', r:'1920x1080', c:'Thành phố'},
+ {t:'Thành phố mppgo1', u:'https://th.wallhaven.cc/lg/mp/mppgo1.jpg', fu:'https://w.wallhaven.cc/full/mp/wallhaven-mppgo1.jpg', r:'3440x1440', c:'Thành phố'},
+ {t:'Thành phố q6lpdl', u:'https://th.wallhaven.cc/lg/q6/q6lpdl.jpg', fu:'https://w.wallhaven.cc/full/q6/wallhaven-q6lpdl.jpg', r:'2048x1363', c:'Thành phố'},
+ {t:'Thành phố e7287r', u:'https://th.wallhaven.cc/lg/e7/e7287r.jpg', fu:'https://w.wallhaven.cc/full/e7/wallhaven-e7287r.jpg', r:'1920x2400', c:'Thành phố'},
+ {t:'Thành phố 4vzwd3', u:'https://th.wallhaven.cc/lg/4v/4vzwd3.jpg', fu:'https://w.wallhaven.cc/full/4v/wallhaven-4vzwd3.jpg', r:'1024x768', c:'Thành phố'},
+ {t:'Thành phố ne6lww', u:'https://th.wallhaven.cc/lg/ne/ne6lww.jpg', fu:'https://w.wallhaven.cc/full/ne/wallhaven-ne6lww.jpg', r:'1600x1068', c:'Thành phố'},
+ {t:'Thành phố 0w977x', u:'https://th.wallhaven.cc/lg/0w/0w977x.jpg', fu:'https://w.wallhaven.cc/full/0w/wallhaven-0w977x.jpg', r:'1920x1080', c:'Thành phố'},
+ {t:'Thành phố 457719', u:'https://th.wallhaven.cc/lg/45/457719.jpg', fu:'https://w.wallhaven.cc/full/45/wallhaven-457719.jpg', r:'1920x1080', c:'Thành phố'},
+ {t:'Thành phố 4oqrvm', u:'https://th.wallhaven.cc/lg/4o/4oqrvm.jpg', fu:'https://w.wallhaven.cc/full/4o/wallhaven-4oqrvm.jpg', r:'1680x1050', c:'Thành phố'},
+ {t:'Thành phố gj8j33', u:'https://th.wallhaven.cc/lg/gj/gj8j33.jpg', fu:'https://w.wallhaven.cc/full/gj/wallhaven-gj8j33.jpg', r:'1920x1080', c:'Thành phố'},
+ {t:'Thành phố 0je9p4', u:'https://th.wallhaven.cc/lg/0j/0je9p4.jpg', fu:'https://w.wallhaven.cc/full/0j/wallhaven-0je9p4.jpg', r:'1920x1080', c:'Thành phố'},
+ {t:'Thành phố 4vkoz3', u:'https://th.wallhaven.cc/lg/4v/4vkoz3.jpg', fu:'https://w.wallhaven.cc/full/4v/wallhaven-4vkoz3.png', r:'1920x1080', c:'Thành phố'},
+ {t:'Thành phố z82m9y', u:'https://th.wallhaven.cc/lg/z8/z82m9y.jpg', fu:'https://w.wallhaven.cc/full/z8/wallhaven-z82m9y.jpg', r:'1138x1423', c:'Thành phố'},
+ {t:'Tối giản wy95mr', u:'https://th.wallhaven.cc/lg/wy/wy95mr.jpg', fu:'https://w.wallhaven.cc/full/wy/wallhaven-wy95mr.png', r:'1920x1080', c:'Tối giản'},
+ {t:'Tối giản 83xxjy', u:'https://th.wallhaven.cc/lg/83/83xxjy.jpg', fu:'https://w.wallhaven.cc/full/83/wallhaven-83xxjy.png', r:'1920x1080', c:'Tối giản'},
+ {t:'Tối giản dgdjml', u:'https://th.wallhaven.cc/lg/dg/dgdjml.jpg', fu:'https://w.wallhaven.cc/full/dg/wallhaven-dgdjml.png', r:'1980x1024', c:'Tối giản'},
+ {t:'Tối giản 4xkdwv', u:'https://th.wallhaven.cc/lg/4x/4xkdwv.jpg', fu:'https://w.wallhaven.cc/full/4x/wallhaven-4xkdwv.jpg', r:'1920x1080', c:'Tối giản'},
+ {t:'Tối giản nz5jkg', u:'https://th.wallhaven.cc/lg/nz/nz5jkg.jpg', fu:'https://w.wallhaven.cc/full/nz/wallhaven-nz5jkg.jpg', r:'1920x1080', c:'Tối giản'},
+ {t:'Tối giản 39qxvv', u:'https://th.wallhaven.cc/lg/39/39qxvv.jpg', fu:'https://w.wallhaven.cc/full/39/wallhaven-39qxvv.jpg', r:'2448x3264', c:'Tối giản'},
+ {t:'Tối giản 2kp9vg', u:'https://th.wallhaven.cc/lg/2k/2kp9vg.jpg', fu:'https://w.wallhaven.cc/full/2k/wallhaven-2kp9vg.png', r:'1920x1080', c:'Tối giản'},
+ {t:'Tối giản x1llxz', u:'https://th.wallhaven.cc/lg/x1/x1llxz.jpg', fu:'https://w.wallhaven.cc/full/x1/wallhaven-x1llxz.png', r:'1920x1080', c:'Tối giản'},
+ {t:'Tối giản g8z8kl', u:'https://th.wallhaven.cc/lg/g8/g8z8kl.jpg', fu:'https://w.wallhaven.cc/full/g8/wallhaven-g8z8kl.jpg', r:'2032x2914', c:'Tối giản'},
+ {t:'Tối giản n6rwd6', u:'https://th.wallhaven.cc/lg/n6/n6rwd6.jpg', fu:'https://w.wallhaven.cc/full/n6/wallhaven-n6rwd6.jpg', r:'1920x1080', c:'Tối giản'},
+ {t:'Tối giản ox2yl7', u:'https://th.wallhaven.cc/lg/ox/ox2yl7.jpg', fu:'https://w.wallhaven.cc/full/ox/wallhaven-ox2yl7.jpg', r:'4500x3000', c:'Tối giản'},
+ {t:'Tối giản 3l3kq9', u:'https://th.wallhaven.cc/lg/3l/3l3kq9.jpg', fu:'https://w.wallhaven.cc/full/3l/wallhaven-3l3kq9.png', r:'3840x2160', c:'Tối giản'},
+ {t:'Tối giản 458z75', u:'https://th.wallhaven.cc/lg/45/458z75.jpg', fu:'https://w.wallhaven.cc/full/45/wallhaven-458z75.png', r:'1920x1080', c:'Tối giản'},
+ {t:'Tối giản 0p9g23', u:'https://th.wallhaven.cc/lg/0p/0p9g23.jpg', fu:'https://w.wallhaven.cc/full/0p/wallhaven-0p9g23.png', r:'1920x1080', c:'Tối giản'},
+ {t:'Tối giản wyl1q7', u:'https://th.wallhaven.cc/lg/wy/wyl1q7.jpg', fu:'https://w.wallhaven.cc/full/wy/wallhaven-wyl1q7.png', r:'2560x1600', c:'Tối giản'},
+ {t:'Tối giản y8l2j7', u:'https://th.wallhaven.cc/lg/y8/y8l2j7.jpg', fu:'https://w.wallhaven.cc/full/y8/wallhaven-y8l2j7.jpg', r:'1920x1080', c:'Tối giản'},
+ {t:'Tối giản 1jz58g', u:'https://th.wallhaven.cc/lg/1j/1jz58g.jpg', fu:'https://w.wallhaven.cc/full/1j/wallhaven-1jz58g.png', r:'1920x1080', c:'Tối giản'},
+ {t:'Tối giản xl6z1z', u:'https://th.wallhaven.cc/lg/xl/xl6z1z.jpg', fu:'https://w.wallhaven.cc/full/xl/wallhaven-xl6z1z.png', r:'1920x1080', c:'Tối giản'},
+ {t:'Tối giản nk1r26', u:'https://th.wallhaven.cc/lg/nk/nk1r26.jpg', fu:'https://w.wallhaven.cc/full/nk/wallhaven-nk1r26.jpg', r:'1920x1080', c:'Tối giản'},
+ {t:'Tối giản 3lrdz3', u:'https://th.wallhaven.cc/lg/3l/3lrdz3.jpg', fu:'https://w.wallhaven.cc/full/3l/wallhaven-3lrdz3.jpg', r:'1920x1080', c:'Tối giản'},
+ {t:'Tối giản lqypzp', u:'https://th.wallhaven.cc/lg/lq/lqypzp.jpg', fu:'https://w.wallhaven.cc/full/lq/wallhaven-lqypzp.jpg', r:'1080x1920', c:'Tối giản'},
+ {t:'Tối giản 45g1j8', u:'https://th.wallhaven.cc/lg/45/45g1j8.jpg', fu:'https://w.wallhaven.cc/full/45/wallhaven-45g1j8.jpg', r:'1440x900', c:'Tối giản'},
+ {t:'Tối giản oxpx75', u:'https://th.wallhaven.cc/lg/ox/oxpx75.jpg', fu:'https://w.wallhaven.cc/full/ox/wallhaven-oxpx75.png', r:'1068x1318', c:'Tối giản'},
+ {t:'Tối giản kxzgeq', u:'https://th.wallhaven.cc/lg/kx/kxzgeq.jpg', fu:'https://w.wallhaven.cc/full/kx/wallhaven-kxzgeq.png', r:'1440x3088', c:'Tối giản'},
+ {t:'Tối giản m9zyvy', u:'https://th.wallhaven.cc/lg/m9/m9zyvy.jpg', fu:'https://w.wallhaven.cc/full/m9/wallhaven-m9zyvy.png', r:'2926x1482', c:'Tối giản'},
+ {t:'Tối giản j55zrp', u:'https://th.wallhaven.cc/lg/j5/j55zrp.jpg', fu:'https://w.wallhaven.cc/full/j5/wallhaven-j55zrp.png', r:'1920x1080', c:'Tối giản'},
+ {t:'Tối giản 457xm8', u:'https://th.wallhaven.cc/lg/45/457xm8.jpg', fu:'https://w.wallhaven.cc/full/45/wallhaven-457xm8.png', r:'1920x1080', c:'Tối giản'},
+ {t:'Tối giản mp8o7y', u:'https://th.wallhaven.cc/lg/mp/mp8o7y.jpg', fu:'https://w.wallhaven.cc/full/mp/wallhaven-mp8o7y.jpg', r:'1920x1080', c:'Tối giản'},
+ {t:'Tối giản zxkxrw', u:'https://th.wallhaven.cc/lg/zx/zxkxrw.jpg', fu:'https://w.wallhaven.cc/full/zx/wallhaven-zxkxrw.png', r:'1920x1080', c:'Tối giản'},
+ {t:'Tối giản 4d2pmm', u:'https://th.wallhaven.cc/lg/4d/4d2pmm.jpg', fu:'https://w.wallhaven.cc/full/4d/wallhaven-4d2pmm.jpg', r:'1680x1050', c:'Tối giản'},
+ {t:'Tối giản g88vpe', u:'https://th.wallhaven.cc/lg/g8/g88vpe.jpg', fu:'https://w.wallhaven.cc/full/g8/wallhaven-g88vpe.png', r:'1920x1080', c:'Tối giản'},
+ {t:'Tối giản 3k2gj6', u:'https://th.wallhaven.cc/lg/3k/3k2gj6.jpg', fu:'https://w.wallhaven.cc/full/3k/wallhaven-3k2gj6.jpg', r:'1920x1080', c:'Tối giản'},
+ {t:'Tối giản 01xgxv', u:'https://th.wallhaven.cc/lg/01/01xgxv.jpg', fu:'https://w.wallhaven.cc/full/01/wallhaven-01xgxv.jpg', r:'1920x1080', c:'Tối giản'},
+ {t:'Tối giản 4vpdj5', u:'https://th.wallhaven.cc/lg/4v/4vpdj5.jpg', fu:'https://w.wallhaven.cc/full/4v/wallhaven-4vpdj5.jpg', r:'3456x2848', c:'Tối giản'},
+ {t:'Tối giản 3lqkdv', u:'https://th.wallhaven.cc/lg/3l/3lqkdv.jpg', fu:'https://w.wallhaven.cc/full/3l/wallhaven-3lqkdv.png', r:'3200x3200', c:'Tối giản'},
+ {t:'Tối giản 2yed7y', u:'https://th.wallhaven.cc/lg/2y/2yed7y.jpg', fu:'https://w.wallhaven.cc/full/2y/wallhaven-2yed7y.png', r:'1920x1080', c:'Tối giản'},
+ {t:'Tối giản zxr2dw', u:'https://th.wallhaven.cc/lg/zx/zxr2dw.jpg', fu:'https://w.wallhaven.cc/full/zx/wallhaven-zxr2dw.png', r:'1921x1080', c:'Tối giản'},
+ {t:'Tối giản mpe3m1', u:'https://th.wallhaven.cc/lg/mp/mpe3m1.jpg', fu:'https://w.wallhaven.cc/full/mp/wallhaven-mpe3m1.png', r:'1080x1920', c:'Tối giản'},
+ {t:'Tối giản nm3m7m', u:'https://th.wallhaven.cc/lg/nm/nm3m7m.jpg', fu:'https://w.wallhaven.cc/full/nm/wallhaven-nm3m7m.jpg', r:'2560x1600', c:'Tối giản'},
+ {t:'Tối giản we5l96', u:'https://th.wallhaven.cc/lg/we/we5l96.jpg', fu:'https://w.wallhaven.cc/full/we/wallhaven-we5l96.png', r:'1919x1200', c:'Tối giản'},
+ {t:'Tối giản x6edez', u:'https://th.wallhaven.cc/lg/x6/x6edez.jpg', fu:'https://w.wallhaven.cc/full/x6/wallhaven-x6edez.png', r:'1920x1080', c:'Tối giản'},
+ {t:'Tối giản 0qj3p7', u:'https://th.wallhaven.cc/lg/0q/0qj3p7.jpg', fu:'https://w.wallhaven.cc/full/0q/wallhaven-0qj3p7.jpg', r:'1920x1080', c:'Tối giản'},
+ {t:'Tối giản 57qxe3', u:'https://th.wallhaven.cc/lg/57/57qxe3.jpg', fu:'https://w.wallhaven.cc/full/57/wallhaven-57qxe3.jpg', r:'3001x2002', c:'Tối giản'},
+ {t:'Tối giản 0qkyvd', u:'https://th.wallhaven.cc/lg/0q/0qkyvd.jpg', fu:'https://w.wallhaven.cc/full/0q/wallhaven-0qkyvd.png', r:'1920x1080', c:'Tối giản'},
+ {t:'Tối giản nmpv61', u:'https://th.wallhaven.cc/lg/nm/nmpv61.jpg', fu:'https://w.wallhaven.cc/full/nm/wallhaven-nmpv61.jpg', r:'1920x1080', c:'Tối giản'},
+ {t:'Tối giản q6q92r', u:'https://th.wallhaven.cc/lg/q6/q6q92r.jpg', fu:'https://w.wallhaven.cc/full/q6/wallhaven-q6q92r.jpg', r:'1920x1080', c:'Tối giản'},
+ {t:'Tối giản wqlrex', u:'https://th.wallhaven.cc/lg/wq/wqlrex.jpg', fu:'https://w.wallhaven.cc/full/wq/wallhaven-wqlrex.jpg', r:'1920x1080', c:'Tối giản'},
+ {t:'Tối giản 43m11v', u:'https://th.wallhaven.cc/lg/43/43m11v.jpg', fu:'https://w.wallhaven.cc/full/43/wallhaven-43m11v.png', r:'1920x1080', c:'Tối giản'},
+ {t:'Trừu tượng w866k6', u:'https://th.wallhaven.cc/lg/w8/w866k6.jpg', fu:'https://w.wallhaven.cc/full/w8/wallhaven-w866k6.png', r:'1920x1080', c:'Trừu tượng'},
+ {t:'Trừu tượng 72v9de', u:'https://th.wallhaven.cc/lg/72/72v9de.jpg', fu:'https://w.wallhaven.cc/full/72/wallhaven-72v9de.jpg', r:'3456x5181', c:'Trừu tượng'},
+ {t:'Trừu tượng vmep6l', u:'https://th.wallhaven.cc/lg/vm/vmep6l.jpg', fu:'https://w.wallhaven.cc/full/vm/wallhaven-vmep6l.png', r:'3840x2160', c:'Trừu tượng'},
+ {t:'Trừu tượng lqwgdy', u:'https://th.wallhaven.cc/lg/lq/lqwgdy.jpg', fu:'https://w.wallhaven.cc/full/lq/wallhaven-lqwgdy.jpg', r:'1920x1080', c:'Trừu tượng'},
+ {t:'Trừu tượng gjrq17', u:'https://th.wallhaven.cc/lg/gj/gjrq17.jpg', fu:'https://w.wallhaven.cc/full/gj/wallhaven-gjrq17.png', r:'3840x2160', c:'Trừu tượng'},
+ {t:'Trừu tượng 95wyp8', u:'https://th.wallhaven.cc/lg/95/95wyp8.jpg', fu:'https://w.wallhaven.cc/full/95/wallhaven-95wyp8.jpg', r:'1680x1050', c:'Trừu tượng'},
+ {t:'Trừu tượng j8l8p5', u:'https://th.wallhaven.cc/lg/j8/j8l8p5.jpg', fu:'https://w.wallhaven.cc/full/j8/wallhaven-j8l8p5.png', r:'1920x1080', c:'Trừu tượng'},
+ {t:'Trừu tượng y8ld1k', u:'https://th.wallhaven.cc/lg/y8/y8ld1k.jpg', fu:'https://w.wallhaven.cc/full/y8/wallhaven-y8ld1k.jpg', r:'3001x2002', c:'Trừu tượng'},
+ {t:'Trừu tượng 4okqz5', u:'https://th.wallhaven.cc/lg/4o/4okqz5.jpg', fu:'https://w.wallhaven.cc/full/4o/wallhaven-4okqz5.png', r:'2650x1440', c:'Trừu tượng'},
+ {t:'Trừu tượng dgq7jg', u:'https://th.wallhaven.cc/lg/dg/dgq7jg.jpg', fu:'https://w.wallhaven.cc/full/dg/wallhaven-dgq7jg.png', r:'1920x1080', c:'Trừu tượng'},
+ {t:'Trừu tượng x8y8jl', u:'https://th.wallhaven.cc/lg/x8/x8y8jl.jpg', fu:'https://w.wallhaven.cc/full/x8/wallhaven-x8y8jl.png', r:'1920x1080', c:'Trừu tượng'},
+ {t:'Trừu tượng m9r8g9', u:'https://th.wallhaven.cc/lg/m9/m9r8g9.jpg', fu:'https://w.wallhaven.cc/full/m9/wallhaven-m9r8g9.png', r:'1920x960', c:'Trừu tượng'},
+ {t:'Trừu tượng e7r2yw', u:'https://th.wallhaven.cc/lg/e7/e7r2yw.jpg', fu:'https://w.wallhaven.cc/full/e7/wallhaven-e7r2yw.png', r:'3840x2160', c:'Trừu tượng'},
+ {t:'Trừu tượng j5yeqp', u:'https://th.wallhaven.cc/lg/j5/j5yeqp.jpg', fu:'https://w.wallhaven.cc/full/j5/wallhaven-j5yeqp.png', r:'3840x2160', c:'Trừu tượng'},
+ {t:'Trừu tượng ym1gpx', u:'https://th.wallhaven.cc/lg/ym/ym1gpx.jpg', fu:'https://w.wallhaven.cc/full/ym/wallhaven-ym1gpx.jpg', r:'5120x2880', c:'Trừu tượng'},
+ {t:'Trừu tượng 4gq92d', u:'https://th.wallhaven.cc/lg/4g/4gq92d.jpg', fu:'https://w.wallhaven.cc/full/4g/wallhaven-4gq92d.jpg', r:'1920x1080', c:'Trừu tượng'},
+ {t:'Trừu tượng 5wyyj5', u:'https://th.wallhaven.cc/lg/5w/5wyyj5.jpg', fu:'https://w.wallhaven.cc/full/5w/wallhaven-5wyyj5.png', r:'3840x2160', c:'Trừu tượng'},
+ {t:'Trừu tượng m38jq9', u:'https://th.wallhaven.cc/lg/m3/m38jq9.jpg', fu:'https://w.wallhaven.cc/full/m3/wallhaven-m38jq9.jpg', r:'3840x2560', c:'Trừu tượng'},
+ {t:'Trừu tượng lqov7p', u:'https://th.wallhaven.cc/lg/lq/lqov7p.jpg', fu:'https://w.wallhaven.cc/full/lq/wallhaven-lqov7p.jpg', r:'7680x1440', c:'Trừu tượng'},
+ {t:'Trừu tượng j899ly', u:'https://th.wallhaven.cc/lg/j8/j899ly.jpg', fu:'https://w.wallhaven.cc/full/j8/wallhaven-j899ly.jpg', r:'3840x2400', c:'Trừu tượng'},
+ {t:'Trừu tượng dgrwzj', u:'https://th.wallhaven.cc/lg/dg/dgrwzj.jpg', fu:'https://w.wallhaven.cc/full/dg/wallhaven-dgrwzj.jpg', r:'1440x2880', c:'Trừu tượng'},
+ {t:'Trừu tượng e7y9yo', u:'https://th.wallhaven.cc/lg/e7/e7y9yo.jpg', fu:'https://w.wallhaven.cc/full/e7/wallhaven-e7y9yo.jpg', r:'3008x2000', c:'Trừu tượng'},
+ {t:'Trừu tượng vgk518', u:'https://th.wallhaven.cc/lg/vg/vgk518.jpg', fu:'https://w.wallhaven.cc/full/vg/wallhaven-vgk518.jpg', r:'1440x2880', c:'Trừu tượng'},
+ {t:'Trừu tượng p25rw9', u:'https://th.wallhaven.cc/lg/p2/p25rw9.jpg', fu:'https://w.wallhaven.cc/full/p2/wallhaven-p25rw9.jpg', r:'1920x1080', c:'Trừu tượng'},
+ {t:'Trừu tượng kxydl7', u:'https://th.wallhaven.cc/lg/kx/kxydl7.jpg', fu:'https://w.wallhaven.cc/full/kx/wallhaven-kxydl7.png', r:'6000x4000', c:'Trừu tượng'},
+ {t:'Trừu tượng kx1gjd', u:'https://th.wallhaven.cc/lg/kx/kx1gjd.jpg', fu:'https://w.wallhaven.cc/full/kx/wallhaven-kx1gjd.jpg', r:'3840x2160', c:'Trừu tượng'},
+ {t:'Trừu tượng gjrq17', u:'https://th.wallhaven.cc/lg/gj/gjrq17.jpg', fu:'https://w.wallhaven.cc/full/gj/wallhaven-gjrq17.png', r:'3840x2160', c:'Trừu tượng'},
+ {t:'Trừu tượng 5dke69', u:'https://th.wallhaven.cc/lg/5d/5dke69.jpg', fu:'https://w.wallhaven.cc/full/5d/wallhaven-5dke69.png', r:'1920x1080', c:'Trừu tượng'},
+ {t:'Trừu tượng j5pmjy', u:'https://th.wallhaven.cc/lg/j5/j5pmjy.jpg', fu:'https://w.wallhaven.cc/full/j5/wallhaven-j5pmjy.jpg', r:'1920x1200', c:'Trừu tượng'},
+ {t:'Trừu tượng yxlw87', u:'https://th.wallhaven.cc/lg/yx/yxlw87.jpg', fu:'https://w.wallhaven.cc/full/yx/wallhaven-yxlw87.jpg', r:'3840x2160', c:'Trừu tượng'},
+ {t:'Trừu tượng g87x13', u:'https://th.wallhaven.cc/lg/g8/g87x13.jpg', fu:'https://w.wallhaven.cc/full/g8/wallhaven-g87x13.jpg', r:'2160x2340', c:'Trừu tượng'},
+ {t:'Trừu tượng exo5ow', u:'https://th.wallhaven.cc/lg/ex/exo5ow.jpg', fu:'https://w.wallhaven.cc/full/ex/wallhaven-exo5ow.jpg', r:'3840x2160', c:'Trừu tượng'},
+ {t:'Trừu tượng y8vvmd', u:'https://th.wallhaven.cc/lg/y8/y8vvmd.jpg', fu:'https://w.wallhaven.cc/full/y8/wallhaven-y8vvmd.jpg', r:'3648x2432', c:'Trừu tượng'},
+ {t:'Trừu tượng m9l8wk', u:'https://th.wallhaven.cc/lg/m9/m9l8wk.jpg', fu:'https://w.wallhaven.cc/full/m9/wallhaven-m9l8wk.jpg', r:'3840x2160', c:'Trừu tượng'},
+ {t:'Trừu tượng 5ymlv9', u:'https://th.wallhaven.cc/lg/5y/5ymlv9.jpg', fu:'https://w.wallhaven.cc/full/5y/wallhaven-5ymlv9.png', r:'4500x3000', c:'Trừu tượng'},
+ {t:'Trừu tượng ymdvo7', u:'https://th.wallhaven.cc/lg/ym/ymdvo7.jpg', fu:'https://w.wallhaven.cc/full/ym/wallhaven-ymdvo7.jpg', r:'1440x3000', c:'Trừu tượng'},
+ {t:'Trừu tượng d6k32g', u:'https://th.wallhaven.cc/lg/d6/d6k32g.jpg', fu:'https://w.wallhaven.cc/full/d6/wallhaven-d6k32g.jpg', r:'3840x2160', c:'Trừu tượng'},
+ {t:'Trừu tượng 4o51rp', u:'https://th.wallhaven.cc/lg/4o/4o51rp.jpg', fu:'https://w.wallhaven.cc/full/4o/wallhaven-4o51rp.png', r:'1920x1080', c:'Trừu tượng'},
+ {t:'Trừu tượng j8g2yw', u:'https://th.wallhaven.cc/lg/j8/j8g2yw.jpg', fu:'https://w.wallhaven.cc/full/j8/wallhaven-j8g2yw.jpg', r:'1920x1080', c:'Trừu tượng'},
+ {t:'Trừu tượng pk3yzm', u:'https://th.wallhaven.cc/lg/pk/pk3yzm.jpg', fu:'https://w.wallhaven.cc/full/pk/wallhaven-pk3yzm.jpg', r:'2643x1982', c:'Trừu tượng'},
+ {t:'Trừu tượng 0pgdre', u:'https://th.wallhaven.cc/lg/0p/0pgdre.jpg', fu:'https://w.wallhaven.cc/full/0p/wallhaven-0pgdre.jpg', r:'1920x1200', c:'Trừu tượng'},
+ {t:'Trừu tượng 8o81my', u:'https://th.wallhaven.cc/lg/8o/8o81my.jpg', fu:'https://w.wallhaven.cc/full/8o/wallhaven-8o81my.jpg', r:'6000x4000', c:'Trừu tượng'},
+ {t:'Trừu tượng l8pzey', u:'https://th.wallhaven.cc/lg/l8/l8pzey.jpg', fu:'https://w.wallhaven.cc/full/l8/wallhaven-l8pzey.png', r:'3840x2160', c:'Trừu tượng'},
+ {t:'Trừu tượng k9295d', u:'https://th.wallhaven.cc/lg/k9/k9295d.jpg', fu:'https://w.wallhaven.cc/full/k9/wallhaven-k9295d.png', r:'1920x1080', c:'Trừu tượng'},
+ {t:'Trừu tượng j375pw', u:'https://th.wallhaven.cc/lg/j3/j375pw.jpg', fu:'https://w.wallhaven.cc/full/j3/wallhaven-j375pw.jpg', r:'4096x2160', c:'Trừu tượng'},
+ {t:'Trừu tượng nre2mm', u:'https://th.wallhaven.cc/lg/nr/nre2mm.jpg', fu:'https://w.wallhaven.cc/full/nr/wallhaven-nre2mm.png', r:'1980x1020', c:'Trừu tượng'},
+ {t:'Trừu tượng 3z71x6', u:'https://th.wallhaven.cc/lg/3z/3z71x6.jpg', fu:'https://w.wallhaven.cc/full/3z/wallhaven-3z71x6.png', r:'1920x1080', c:'Trừu tượng'},
+ {t:'Trừu tượng 0j887p', u:'https://th.wallhaven.cc/lg/0j/0j887p.jpg', fu:'https://w.wallhaven.cc/full/0j/wallhaven-0j887p.jpg', r:'2100x1181', c:'Trừu tượng'},
+ {t:'Game 7p6g99', u:'https://th.wallhaven.cc/lg/7p/7p6g99.jpg', fu:'https://w.wallhaven.cc/full/7p/wallhaven-7p6g99.png', r:'3840x2160', c:'Game'},
+ {t:'Game 5g95o1', u:'https://th.wallhaven.cc/lg/5g/5g95o1.jpg', fu:'https://w.wallhaven.cc/full/5g/wallhaven-5g95o1.png', r:'3840x2160', c:'Game'},
+ {t:'Game dpmyl3', u:'https://th.wallhaven.cc/lg/dp/dpmyl3.jpg', fu:'https://w.wallhaven.cc/full/dp/wallhaven-dpmyl3.jpg', r:'1920x1080', c:'Game'},
+ {t:'Game e7x6dk', u:'https://th.wallhaven.cc/lg/e7/e7x6dk.jpg', fu:'https://w.wallhaven.cc/full/e7/wallhaven-e7x6dk.png', r:'1920x1080', c:'Game'},
+ {t:'Game p988vp', u:'https://th.wallhaven.cc/lg/p9/p988vp.jpg', fu:'https://w.wallhaven.cc/full/p9/wallhaven-p988vp.jpg', r:'4705x2362', c:'Game'},
+ {t:'Game 39rojv', u:'https://th.wallhaven.cc/lg/39/39rojv.jpg', fu:'https://w.wallhaven.cc/full/39/wallhaven-39rojv.jpg', r:'3840x2160', c:'Game'},
+ {t:'Game x86dxv', u:'https://th.wallhaven.cc/lg/x8/x86dxv.jpg', fu:'https://w.wallhaven.cc/full/x8/wallhaven-x86dxv.png', r:'1920x1080', c:'Game'},
+ {t:'Game pk28mp', u:'https://th.wallhaven.cc/lg/pk/pk28mp.jpg', fu:'https://w.wallhaven.cc/full/pk/wallhaven-pk28mp.png', r:'1600x900', c:'Game'},
+ {t:'Game p8eo1m', u:'https://th.wallhaven.cc/lg/p8/p8eo1m.jpg', fu:'https://w.wallhaven.cc/full/p8/wallhaven-p8eo1m.png', r:'985x1477', c:'Game'},
+ {t:'Game 3zqev9', u:'https://th.wallhaven.cc/lg/3z/3zqev9.jpg', fu:'https://w.wallhaven.cc/full/3z/wallhaven-3zqev9.jpg', r:'1920x1080', c:'Game'},
+ {t:'Game 3z6ylv', u:'https://th.wallhaven.cc/lg/3z/3z6ylv.jpg', fu:'https://w.wallhaven.cc/full/3z/wallhaven-3z6ylv.jpg', r:'1920x1080', c:'Game'},
+ {t:'Game l3qojp', u:'https://th.wallhaven.cc/lg/l3/l3qojp.jpg', fu:'https://w.wallhaven.cc/full/l3/wallhaven-l3qojp.png', r:'2560x1080', c:'Game'},
+ {t:'Game 1kv5e9', u:'https://th.wallhaven.cc/lg/1k/1kv5e9.jpg', fu:'https://w.wallhaven.cc/full/1k/wallhaven-1kv5e9.jpg', r:'2730x1354', c:'Game'},
+ {t:'Game jx8eem', u:'https://th.wallhaven.cc/lg/jx/jx8eem.jpg', fu:'https://w.wallhaven.cc/full/jx/wallhaven-jx8eem.jpg', r:'1450x2048', c:'Game'},
+ {t:'Game kxg6rm', u:'https://th.wallhaven.cc/lg/kx/kxg6rm.jpg', fu:'https://w.wallhaven.cc/full/kx/wallhaven-kxg6rm.jpg', r:'5760x3240', c:'Game'},
+ {t:'Game p933q3', u:'https://th.wallhaven.cc/lg/p9/p933q3.jpg', fu:'https://w.wallhaven.cc/full/p9/wallhaven-p933q3.jpg', r:'7680x4320', c:'Game'},
+ {t:'Game wq531r', u:'https://th.wallhaven.cc/lg/wq/wq531r.jpg', fu:'https://w.wallhaven.cc/full/wq/wallhaven-wq531r.png', r:'1920x1080', c:'Game'},
+ {t:'Game e7dk1k', u:'https://th.wallhaven.cc/lg/e7/e7dk1k.jpg', fu:'https://w.wallhaven.cc/full/e7/wallhaven-e7dk1k.png', r:'1920x1080', c:'Game'},
+ {t:'Game k7kj5m', u:'https://th.wallhaven.cc/lg/k7/k7kj5m.jpg', fu:'https://w.wallhaven.cc/full/k7/wallhaven-k7kj5m.png', r:'3840x2160', c:'Game'},
+ {t:'Game d6qx9g', u:'https://th.wallhaven.cc/lg/d6/d6qx9g.jpg', fu:'https://w.wallhaven.cc/full/d6/wallhaven-d6qx9g.png', r:'1920x1080', c:'Game'},
+ {t:'Game 8gdxey', u:'https://th.wallhaven.cc/lg/8g/8gdxey.jpg', fu:'https://w.wallhaven.cc/full/8g/wallhaven-8gdxey.png', r:'2560x1440', c:'Game'},
+ {t:'Game dpe32g', u:'https://th.wallhaven.cc/lg/dp/dpe32g.jpg', fu:'https://w.wallhaven.cc/full/dp/wallhaven-dpe32g.png', r:'3840x2160', c:'Game'},
+ {t:'Game q2d8wq', u:'https://th.wallhaven.cc/lg/q2/q2d8wq.jpg', fu:'https://w.wallhaven.cc/full/q2/wallhaven-q2d8wq.png', r:'3840x2160', c:'Game'},
+ {t:'Game 7jxl8y', u:'https://th.wallhaven.cc/lg/7j/7jxl8y.jpg', fu:'https://w.wallhaven.cc/full/7j/wallhaven-7jxl8y.jpg', r:'3699x2877', c:'Game'},
+ {t:'Game e7orwo', u:'https://th.wallhaven.cc/lg/e7/e7orwo.jpg', fu:'https://w.wallhaven.cc/full/e7/wallhaven-e7orwo.png', r:'2560x1440', c:'Game'},
+ {t:'Game wql2mx', u:'https://th.wallhaven.cc/lg/wq/wql2mx.jpg', fu:'https://w.wallhaven.cc/full/wq/wallhaven-wql2mx.png', r:'1920x1080', c:'Game'},
+ {t:'Game m3qqj8', u:'https://th.wallhaven.cc/lg/m3/m3qqj8.jpg', fu:'https://w.wallhaven.cc/full/m3/wallhaven-m3qqj8.jpg', r:'7680x4320', c:'Game'},
+ {t:'Game q22jyd', u:'https://th.wallhaven.cc/lg/q2/q22jyd.jpg', fu:'https://w.wallhaven.cc/full/q2/wallhaven-q22jyd.jpg', r:'1920x1080', c:'Game'},
+ {t:'Game 1kd6wg', u:'https://th.wallhaven.cc/lg/1k/1kd6wg.jpg', fu:'https://w.wallhaven.cc/full/1k/wallhaven-1kd6wg.png', r:'2560x1440', c:'Game'},
+ {t:'Game gpzzoe', u:'https://th.wallhaven.cc/lg/gp/gpzzoe.jpg', fu:'https://w.wallhaven.cc/full/gp/wallhaven-gpzzoe.jpg', r:'7680x4320', c:'Game'},
+ {t:'Game o3vwmm', u:'https://th.wallhaven.cc/lg/o3/o3vwmm.jpg', fu:'https://w.wallhaven.cc/full/o3/wallhaven-o3vwmm.jpg', r:'1920x1077', c:'Game'},
+ {t:'Game dp8v3m', u:'https://th.wallhaven.cc/lg/dp/dp8v3m.jpg', fu:'https://w.wallhaven.cc/full/dp/wallhaven-dp8v3m.png', r:'1920x1080', c:'Game'},
+ {t:'Game vqprdl', u:'https://th.wallhaven.cc/lg/vq/vqprdl.jpg', fu:'https://w.wallhaven.cc/full/vq/wallhaven-vqprdl.png', r:'1920x2484', c:'Game'},
+ {t:'Game 8597yj', u:'https://th.wallhaven.cc/lg/85/8597yj.jpg', fu:'https://w.wallhaven.cc/full/85/wallhaven-8597yj.png', r:'3840x2160', c:'Game'},
+ {t:'Game j36jjm', u:'https://th.wallhaven.cc/lg/j3/j36jjm.jpg', fu:'https://w.wallhaven.cc/full/j3/wallhaven-j36jjm.png', r:'3840x2160', c:'Game'},
+ {t:'Game wyl3kq', u:'https://th.wallhaven.cc/lg/wy/wyl3kq.jpg', fu:'https://w.wallhaven.cc/full/wy/wallhaven-wyl3kq.jpg', r:'3840x2160', c:'Game'},
+ {t:'Game 6okd5l', u:'https://th.wallhaven.cc/lg/6o/6okd5l.jpg', fu:'https://w.wallhaven.cc/full/6o/wallhaven-6okd5l.png', r:'2560x1440', c:'Game'},
+ {t:'Game 9ddegk', u:'https://th.wallhaven.cc/lg/9d/9ddegk.jpg', fu:'https://w.wallhaven.cc/full/9d/wallhaven-9ddegk.jpg', r:'3840x2160', c:'Game'},
+ {t:'Game k79k1d', u:'https://th.wallhaven.cc/lg/k7/k79k1d.jpg', fu:'https://w.wallhaven.cc/full/k7/wallhaven-k79k1d.png', r:'1920x1080', c:'Game'},
+ {t:'Game k7wr56', u:'https://th.wallhaven.cc/lg/k7/k7wr56.jpg', fu:'https://w.wallhaven.cc/full/k7/wallhaven-k7wr56.jpg', r:'1920x1080', c:'Game'},
+ {t:'Game l3qgdl', u:'https://th.wallhaven.cc/lg/l3/l3qgdl.jpg', fu:'https://w.wallhaven.cc/full/l3/wallhaven-l3qgdl.png', r:'2560x1440', c:'Game'},
+ {t:'Game dp5vom', u:'https://th.wallhaven.cc/lg/dp/dp5vom.jpg', fu:'https://w.wallhaven.cc/full/dp/wallhaven-dp5vom.png', r:'2560x1440', c:'Game'},
+ {t:'Game 7jxl8y', u:'https://th.wallhaven.cc/lg/7j/7jxl8y.jpg', fu:'https://w.wallhaven.cc/full/7j/wallhaven-7jxl8y.jpg', r:'3699x2877', c:'Game'},
+ {t:'Game g89d3e', u:'https://th.wallhaven.cc/lg/g8/g89d3e.jpg', fu:'https://w.wallhaven.cc/full/g8/wallhaven-g89d3e.jpg', r:'2553x1600', c:'Game'},
+ {t:'Game gpxlmq', u:'https://th.wallhaven.cc/lg/gp/gpxlmq.jpg', fu:'https://w.wallhaven.cc/full/gp/wallhaven-gpxlmq.jpg', r:'3840x2160', c:'Game'},
+ {t:'Game r783qw', u:'https://th.wallhaven.cc/lg/r7/r783qw.jpg', fu:'https://w.wallhaven.cc/full/r7/wallhaven-r783qw.png', r:'900x1300', c:'Game'},
+ {t:'Game eympwk', u:'https://th.wallhaven.cc/lg/ey/eympwk.jpg', fu:'https://w.wallhaven.cc/full/ey/wallhaven-eympwk.png', r:'1980x1280', c:'Game'},
+ {t:'Game v9dvql', u:'https://th.wallhaven.cc/lg/v9/v9dvql.jpg', fu:'https://w.wallhaven.cc/full/v9/wallhaven-v9dvql.jpg', r:'1920x1080', c:'Game'},
+ {t:'Thiên nhiên pkjmqe', u:'https://th.wallhaven.cc/lg/pk/pkjmqe.jpg', fu:'https://w.wallhaven.cc/full/pk/wallhaven-pkjmqe.jpg', r:'1920x1080', c:'Thiên nhiên'},
+ {t:'Thiên nhiên nmoj7m', u:'https://th.wallhaven.cc/lg/nm/nmoj7m.jpg', fu:'https://w.wallhaven.cc/full/nm/wallhaven-nmoj7m.jpg', r:'1920x1080', c:'Thiên nhiên'},
+ {t:'Thiên nhiên kwzpgd', u:'https://th.wallhaven.cc/lg/kw/kwzpgd.jpg', fu:'https://w.wallhaven.cc/full/kw/wallhaven-kwzpgd.jpg', r:'4096x2515', c:'Thiên nhiên'},
+ {t:'Thiên nhiên d5ewq3', u:'https://th.wallhaven.cc/lg/d5/d5ewq3.jpg', fu:'https://w.wallhaven.cc/full/d5/wallhaven-d5ewq3.jpg', r:'1920x1080', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 4vqdx3', u:'https://th.wallhaven.cc/lg/4v/4vqdx3.jpg', fu:'https://w.wallhaven.cc/full/4v/wallhaven-4vqdx3.jpg', r:'1600x1200', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 2edlz6', u:'https://th.wallhaven.cc/lg/2e/2edlz6.jpg', fu:'https://w.wallhaven.cc/full/2e/wallhaven-2edlz6.jpg', r:'4608x3072', c:'Thiên nhiên'},
+ {t:'Thiên nhiên x11d5v', u:'https://th.wallhaven.cc/lg/x1/x11d5v.jpg', fu:'https://w.wallhaven.cc/full/x1/wallhaven-x11d5v.jpg', r:'2047x1345', c:'Thiên nhiên'},
+ {t:'Thiên nhiên q6zqzd', u:'https://th.wallhaven.cc/lg/q6/q6zqzd.jpg', fu:'https://w.wallhaven.cc/full/q6/wallhaven-q6zqzd.jpg', r:'1920x1080', c:'Thiên nhiên'},
+ {t:'Thiên nhiên g7296e', u:'https://th.wallhaven.cc/lg/g7/g7296e.jpg', fu:'https://w.wallhaven.cc/full/g7/wallhaven-g7296e.jpg', r:'3840x2563', c:'Thiên nhiên'},
+ {t:'Thiên nhiên j8pdkq', u:'https://th.wallhaven.cc/lg/j8/j8pdkq.jpg', fu:'https://w.wallhaven.cc/full/j8/wallhaven-j8pdkq.jpg', r:'6016x4016', c:'Thiên nhiên'},
+ {t:'Thiên nhiên o37wop', u:'https://th.wallhaven.cc/lg/o3/o37wop.jpg', fu:'https://w.wallhaven.cc/full/o3/wallhaven-o37wop.jpg', r:'3840x2160', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 72w8pv', u:'https://th.wallhaven.cc/lg/72/72w8pv.jpg', fu:'https://w.wallhaven.cc/full/72/wallhaven-72w8pv.jpg', r:'1920x1080', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 0jrqdy', u:'https://th.wallhaven.cc/lg/0j/0jrqdy.jpg', fu:'https://w.wallhaven.cc/full/0j/wallhaven-0jrqdy.jpg', r:'2048x1200', c:'Thiên nhiên'},
+ {t:'Thiên nhiên p8995p', u:'https://th.wallhaven.cc/lg/p8/p8995p.jpg', fu:'https://w.wallhaven.cc/full/p8/wallhaven-p8995p.jpg', r:'5491x3000', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 6k71g7', u:'https://th.wallhaven.cc/lg/6k/6k71g7.jpg', fu:'https://w.wallhaven.cc/full/6k/wallhaven-6k71g7.jpg', r:'1920x960', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 1jyml3', u:'https://th.wallhaven.cc/lg/1j/1jyml3.jpg', fu:'https://w.wallhaven.cc/full/1j/wallhaven-1jyml3.jpg', r:'5496x3670', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 0wmy16', u:'https://th.wallhaven.cc/lg/0w/0wmy16.jpg', fu:'https://w.wallhaven.cc/full/0w/wallhaven-0wmy16.jpg', r:'1920x1200', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 43eqq6', u:'https://th.wallhaven.cc/lg/43/43eqq6.jpg', fu:'https://w.wallhaven.cc/full/43/wallhaven-43eqq6.jpg', r:'1920x1200', c:'Thiên nhiên'},
+ {t:'Thiên nhiên y8jx27', u:'https://th.wallhaven.cc/lg/y8/y8jx27.jpg', fu:'https://w.wallhaven.cc/full/y8/wallhaven-y8jx27.jpg', r:'1920x1080', c:'Thiên nhiên'},
+ {t:'Thiên nhiên w819xr', u:'https://th.wallhaven.cc/lg/w8/w819xr.jpg', fu:'https://w.wallhaven.cc/full/w8/wallhaven-w819xr.jpg', r:'1920x1080', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 4g889q', u:'https://th.wallhaven.cc/lg/4g/4g889q.jpg', fu:'https://w.wallhaven.cc/full/4g/wallhaven-4g889q.jpg', r:'3840x2400', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 421gqx', u:'https://th.wallhaven.cc/lg/42/421gqx.jpg', fu:'https://w.wallhaven.cc/full/42/wallhaven-421gqx.jpg', r:'1920x1200', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 4lr8r4', u:'https://th.wallhaven.cc/lg/4l/4lr8r4.jpg', fu:'https://w.wallhaven.cc/full/4l/wallhaven-4lr8r4.jpg', r:'1366x768', c:'Thiên nhiên'},
+ {t:'Thiên nhiên nz87rv', u:'https://th.wallhaven.cc/lg/nz/nz87rv.jpg', fu:'https://w.wallhaven.cc/full/nz/wallhaven-nz87rv.jpg', r:'1920x1200', c:'Thiên nhiên'},
+ {t:'Thiên nhiên k7kjem', u:'https://th.wallhaven.cc/lg/k7/k7kjem.jpg', fu:'https://w.wallhaven.cc/full/k7/wallhaven-k7kjem.jpg', r:'1920x1080', c:'Thiên nhiên'},
+ {t:'Thiên nhiên k9pyq1', u:'https://th.wallhaven.cc/lg/k9/k9pyq1.jpg', fu:'https://w.wallhaven.cc/full/k9/wallhaven-k9pyq1.jpg', r:'4368x2912', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 42wpom', u:'https://th.wallhaven.cc/lg/42/42wpom.jpg', fu:'https://w.wallhaven.cc/full/42/wallhaven-42wpom.jpg', r:'2048x1466', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 4oo63m', u:'https://th.wallhaven.cc/lg/4o/4oo63m.jpg', fu:'https://w.wallhaven.cc/full/4o/wallhaven-4oo63m.jpg', r:'2048x1366', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 6qoe7l', u:'https://th.wallhaven.cc/lg/6q/6qoe7l.jpg', fu:'https://w.wallhaven.cc/full/6q/wallhaven-6qoe7l.jpg', r:'1920x1200', c:'Thiên nhiên'},
+ {t:'Thiên nhiên nmovq9', u:'https://th.wallhaven.cc/lg/nm/nmovq9.jpg', fu:'https://w.wallhaven.cc/full/nm/wallhaven-nmovq9.jpg', r:'1920x1200', c:'Thiên nhiên'},
+ {t:'Thiên nhiên k91wm6', u:'https://th.wallhaven.cc/lg/k9/k91wm6.jpg', fu:'https://w.wallhaven.cc/full/k9/wallhaven-k91wm6.jpg', r:'3771x2085', c:'Thiên nhiên'},
+ {t:'Thiên nhiên p2w8e9', u:'https://th.wallhaven.cc/lg/p2/p2w8e9.jpg', fu:'https://w.wallhaven.cc/full/p2/wallhaven-p2w8e9.png', r:'1366x768', c:'Thiên nhiên'},
+ {t:'Thiên nhiên eooe98', u:'https://th.wallhaven.cc/lg/eo/eooe98.jpg', fu:'https://w.wallhaven.cc/full/eo/wallhaven-eooe98.jpg', r:'2048x1365', c:'Thiên nhiên'},
+ {t:'Thiên nhiên o5x3jl', u:'https://th.wallhaven.cc/lg/o5/o5x3jl.jpg', fu:'https://w.wallhaven.cc/full/o5/wallhaven-o5x3jl.jpg', r:'3840x2160', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 6ol37q', u:'https://th.wallhaven.cc/lg/6o/6ol37q.jpg', fu:'https://w.wallhaven.cc/full/6o/wallhaven-6ol37q.jpg', r:'2000x1333', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 96dpdd', u:'https://th.wallhaven.cc/lg/96/96dpdd.jpg', fu:'https://w.wallhaven.cc/full/96/wallhaven-96dpdd.jpg', r:'1920x1080', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 83gqg2', u:'https://th.wallhaven.cc/lg/83/83gqg2.jpg', fu:'https://w.wallhaven.cc/full/83/wallhaven-83gqg2.jpg', r:'6000x4000', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 01zz29', u:'https://th.wallhaven.cc/lg/01/01zz29.jpg', fu:'https://w.wallhaven.cc/full/01/wallhaven-01zz29.jpg', r:'1920x1080', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 42vmpx', u:'https://th.wallhaven.cc/lg/42/42vmpx.jpg', fu:'https://w.wallhaven.cc/full/42/wallhaven-42vmpx.png', r:'1920x1080', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 0w3vor', u:'https://th.wallhaven.cc/lg/0w/0w3vor.jpg', fu:'https://w.wallhaven.cc/full/0w/wallhaven-0w3vor.jpg', r:'1920x1200', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 01qj5g', u:'https://th.wallhaven.cc/lg/01/01qj5g.jpg', fu:'https://w.wallhaven.cc/full/01/wallhaven-01qj5g.jpg', r:'1920x1200', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 01wj33', u:'https://th.wallhaven.cc/lg/01/01wj33.jpg', fu:'https://w.wallhaven.cc/full/01/wallhaven-01wj33.jpg', r:'2560x1600', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 43k87v', u:'https://th.wallhaven.cc/lg/43/43k87v.jpg', fu:'https://w.wallhaven.cc/full/43/wallhaven-43k87v.jpg', r:'1920x1200', c:'Thiên nhiên'},
+ {t:'Thiên nhiên mpwrw1', u:'https://th.wallhaven.cc/lg/mp/mpwrw1.jpg', fu:'https://w.wallhaven.cc/full/mp/wallhaven-mpwrw1.jpg', r:'2560x1600', c:'Thiên nhiên'},
+ {t:'Thiên nhiên g853pd', u:'https://th.wallhaven.cc/lg/g8/g853pd.jpg', fu:'https://w.wallhaven.cc/full/g8/wallhaven-g853pd.jpg', r:'2560x1440', c:'Thiên nhiên'},
+ {t:'Thiên nhiên n653pq', u:'https://th.wallhaven.cc/lg/n6/n653pq.jpg', fu:'https://w.wallhaven.cc/full/n6/wallhaven-n653pq.jpg', r:'1600x1200', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 0jrqdy', u:'https://th.wallhaven.cc/lg/0j/0jrqdy.jpg', fu:'https://w.wallhaven.cc/full/0j/wallhaven-0jrqdy.jpg', r:'2048x1200', c:'Thiên nhiên'},
+ {t:'Thiên nhiên dpw5mo', u:'https://th.wallhaven.cc/lg/dp/dpw5mo.jpg', fu:'https://w.wallhaven.cc/full/dp/wallhaven-dpw5mo.jpg', r:'1920x1080', c:'Thiên nhiên'},
+ {t:'Siêu xe k9ygd7', u:'https://th.wallhaven.cc/lg/k9/k9ygd7.jpg', fu:'https://w.wallhaven.cc/full/k9/wallhaven-k9ygd7.jpg', r:'1920x1080', c:'Siêu xe'},
+ {t:'Siêu xe 0plzpm', u:'https://th.wallhaven.cc/lg/0p/0plzpm.jpg', fu:'https://w.wallhaven.cc/full/0p/wallhaven-0plzpm.jpg', r:'1920x1080', c:'Siêu xe'},
+ {t:'Siêu xe w8zkx6', u:'https://th.wallhaven.cc/lg/w8/w8zkx6.jpg', fu:'https://w.wallhaven.cc/full/w8/wallhaven-w8zkx6.jpg', r:'3596x2023', c:'Siêu xe'},
+ {t:'Siêu xe ne5opl', u:'https://th.wallhaven.cc/lg/ne/ne5opl.jpg', fu:'https://w.wallhaven.cc/full/ne/wallhaven-ne5opl.jpg', r:'2200x1462', c:'Siêu xe'},
+ {t:'Siêu xe ner9yl', u:'https://th.wallhaven.cc/lg/ne/ner9yl.jpg', fu:'https://w.wallhaven.cc/full/ne/wallhaven-ner9yl.jpg', r:'1240x828', c:'Siêu xe'},
+ {t:'Siêu xe 4dw1wm', u:'https://th.wallhaven.cc/lg/4d/4dw1wm.jpg', fu:'https://w.wallhaven.cc/full/4d/wallhaven-4dw1wm.jpg', r:'1920x1200', c:'Siêu xe'},
+ {t:'Siêu xe 0pgw90', u:'https://th.wallhaven.cc/lg/0p/0pgw90.jpg', fu:'https://w.wallhaven.cc/full/0p/wallhaven-0pgw90.jpg', r:'1600x1200', c:'Siêu xe'},
+ {t:'Siêu xe 0qep5r', u:'https://th.wallhaven.cc/lg/0q/0qep5r.jpg', fu:'https://w.wallhaven.cc/full/0q/wallhaven-0qep5r.jpg', r:'1673x843', c:'Siêu xe'},
+ {t:'Siêu xe 4olz3m', u:'https://th.wallhaven.cc/lg/4o/4olz3m.jpg', fu:'https://w.wallhaven.cc/full/4o/wallhaven-4olz3m.jpg', r:'1920x1080', c:'Siêu xe'},
+ {t:'Siêu xe 0pe6q9', u:'https://th.wallhaven.cc/lg/0p/0pe6q9.jpg', fu:'https://w.wallhaven.cc/full/0p/wallhaven-0pe6q9.jpg', r:'1920x1200', c:'Siêu xe'},
+ {t:'Siêu xe 457ed7', u:'https://th.wallhaven.cc/lg/45/457ed7.jpg', fu:'https://w.wallhaven.cc/full/45/wallhaven-457ed7.jpg', r:'1920x1080', c:'Siêu xe'},
+ {t:'Siêu xe 01xwe9', u:'https://th.wallhaven.cc/lg/01/01xwe9.jpg', fu:'https://w.wallhaven.cc/full/01/wallhaven-01xwe9.jpg', r:'1280x960', c:'Siêu xe'},
+ {t:'Siêu xe 0qe8wl', u:'https://th.wallhaven.cc/lg/0q/0qe8wl.jpg', fu:'https://w.wallhaven.cc/full/0q/wallhaven-0qe8wl.jpg', r:'1675x852', c:'Siêu xe'},
+ {t:'Siêu xe 96o2q8', u:'https://th.wallhaven.cc/lg/96/96o2q8.jpg', fu:'https://w.wallhaven.cc/full/96/wallhaven-96o2q8.jpg', r:'1920x1080', c:'Siêu xe'},
+ {t:'Siêu xe 43zmr6', u:'https://th.wallhaven.cc/lg/43/43zmr6.jpg', fu:'https://w.wallhaven.cc/full/43/wallhaven-43zmr6.jpg', r:'1600x1200', c:'Siêu xe'},
+ {t:'Siêu xe ymo53d', u:'https://th.wallhaven.cc/lg/ym/ymo53d.jpg', fu:'https://w.wallhaven.cc/full/ym/wallhaven-ymo53d.jpg', r:'5120x2880', c:'Siêu xe'},
+ {t:'Siêu xe 578qm7', u:'https://th.wallhaven.cc/lg/57/578qm7.jpg', fu:'https://w.wallhaven.cc/full/57/wallhaven-578qm7.jpg', r:'3840x2560', c:'Siêu xe'},
+ {t:'Siêu xe 47kl89', u:'https://th.wallhaven.cc/lg/47/47kl89.jpg', fu:'https://w.wallhaven.cc/full/47/wallhaven-47kl89.jpg', r:'2560x1440', c:'Siêu xe'},
+ {t:'Siêu xe 1j2o51', u:'https://th.wallhaven.cc/lg/1j/1j2o51.jpg', fu:'https://w.wallhaven.cc/full/1j/wallhaven-1j2o51.png', r:'1920x1080', c:'Siêu xe'},
+ {t:'Siêu xe j3wemp', u:'https://th.wallhaven.cc/lg/j3/j3wemp.jpg', fu:'https://w.wallhaven.cc/full/j3/wallhaven-j3wemp.jpg', r:'3840x2160', c:'Siêu xe'},
+ {t:'Siêu xe 0jd375', u:'https://th.wallhaven.cc/lg/0j/0jd375.jpg', fu:'https://w.wallhaven.cc/full/0j/wallhaven-0jd375.jpg', r:'1280x866', c:'Siêu xe'},
+ {t:'Siêu xe nkgdm6', u:'https://th.wallhaven.cc/lg/nk/nkgdm6.jpg', fu:'https://w.wallhaven.cc/full/nk/wallhaven-nkgdm6.jpg', r:'1920x1080', c:'Siêu xe'},
+ {t:'Siêu xe 2kdgqm', u:'https://th.wallhaven.cc/lg/2k/2kdgqm.jpg', fu:'https://w.wallhaven.cc/full/2k/wallhaven-2kdgqm.jpg', r:'3840x2160', c:'Siêu xe'},
+ {t:'Siêu xe zmelwg', u:'https://th.wallhaven.cc/lg/zm/zmelwg.jpg', fu:'https://w.wallhaven.cc/full/zm/wallhaven-zmelwg.jpg', r:'3840x2160', c:'Siêu xe'},
+ {t:'Siêu xe mdey1m', u:'https://th.wallhaven.cc/lg/md/mdey1m.jpg', fu:'https://w.wallhaven.cc/full/md/wallhaven-mdey1m.jpg', r:'1920x1080', c:'Siêu xe'},
+ {t:'Siêu xe 285pwm', u:'https://th.wallhaven.cc/lg/28/285pwm.jpg', fu:'https://w.wallhaven.cc/full/28/wallhaven-285pwm.jpg', r:'3840x2160', c:'Siêu xe'},
+ {t:'Siêu xe zmvdwy', u:'https://th.wallhaven.cc/lg/zm/zmvdwy.jpg', fu:'https://w.wallhaven.cc/full/zm/wallhaven-zmvdwy.jpg', r:'1920x1080', c:'Siêu xe'},
+ {t:'Siêu xe 96o2q8', u:'https://th.wallhaven.cc/lg/96/96o2q8.jpg', fu:'https://w.wallhaven.cc/full/96/wallhaven-96o2q8.jpg', r:'1920x1080', c:'Siêu xe'},
+ {t:'Siêu xe 42vw1y', u:'https://th.wallhaven.cc/lg/42/42vw1y.jpg', fu:'https://w.wallhaven.cc/full/42/wallhaven-42vw1y.jpg', r:'1920x1080', c:'Siêu xe'},
+ {t:'Siêu xe ey3yrk', u:'https://th.wallhaven.cc/lg/ey/ey3yrk.jpg', fu:'https://w.wallhaven.cc/full/ey/wallhaven-ey3yrk.jpg', r:'1920x1080', c:'Siêu xe'},
+ {t:'Siêu xe 3z7lz9', u:'https://th.wallhaven.cc/lg/3z/3z7lz9.jpg', fu:'https://w.wallhaven.cc/full/3z/wallhaven-3z7lz9.jpg', r:'4000x2518', c:'Siêu xe'},
+ {t:'Siêu xe 436y69', u:'https://th.wallhaven.cc/lg/43/436y69.jpg', fu:'https://w.wallhaven.cc/full/43/wallhaven-436y69.jpg', r:'2560x1600', c:'Siêu xe'},
+ {t:'Siêu xe 4v5yv5', u:'https://th.wallhaven.cc/lg/4v/4v5yv5.jpg', fu:'https://w.wallhaven.cc/full/4v/wallhaven-4v5yv5.jpg', r:'1920x1200', c:'Siêu xe'},
+ {t:'Siêu xe 4dvzlo', u:'https://th.wallhaven.cc/lg/4d/4dvzlo.jpg', fu:'https://w.wallhaven.cc/full/4d/wallhaven-4dvzlo.png', r:'1680x1050', c:'Siêu xe'},
+ {t:'Siêu xe wy38g7', u:'https://th.wallhaven.cc/lg/wy/wy38g7.jpg', fu:'https://w.wallhaven.cc/full/wy/wallhaven-wy38g7.jpg', r:'1920x1080', c:'Siêu xe'},
+ {t:'Siêu xe mpopw8', u:'https://th.wallhaven.cc/lg/mp/mpopw8.jpg', fu:'https://w.wallhaven.cc/full/mp/wallhaven-mpopw8.jpg', r:'4095x2301', c:'Siêu xe'},
+ {t:'Siêu xe nkl3pq', u:'https://th.wallhaven.cc/lg/nk/nkl3pq.jpg', fu:'https://w.wallhaven.cc/full/nk/wallhaven-nkl3pq.jpg', r:'1920x1080', c:'Siêu xe'},
+ {t:'Siêu xe yj71j7', u:'https://th.wallhaven.cc/lg/yj/yj71j7.jpg', fu:'https://w.wallhaven.cc/full/yj/wallhaven-yj71j7.jpg', r:'1280x960', c:'Siêu xe'},
+ {t:'Siêu xe p8351j', u:'https://th.wallhaven.cc/lg/p8/p8351j.jpg', fu:'https://w.wallhaven.cc/full/p8/wallhaven-p8351j.jpg', r:'4096x2304', c:'Siêu xe'},
+ {t:'Siêu xe n61yxl', u:'https://th.wallhaven.cc/lg/n6/n61yxl.jpg', fu:'https://w.wallhaven.cc/full/n6/wallhaven-n61yxl.jpg', r:'2560x1440', c:'Siêu xe'},
+ {t:'Siêu xe kwmvgd', u:'https://th.wallhaven.cc/lg/kw/kwmvgd.jpg', fu:'https://w.wallhaven.cc/full/kw/wallhaven-kwmvgd.jpg', r:'3840x2160', c:'Siêu xe'},
+ {t:'Siêu xe 3zpdg9', u:'https://th.wallhaven.cc/lg/3z/3zpdg9.jpg', fu:'https://w.wallhaven.cc/full/3z/wallhaven-3zpdg9.jpg', r:'3840x2160', c:'Siêu xe'},
+ {t:'Siêu xe 4d1wwm', u:'https://th.wallhaven.cc/lg/4d/4d1wwm.jpg', fu:'https://w.wallhaven.cc/full/4d/wallhaven-4d1wwm.jpg', r:'1920x1280', c:'Siêu xe'},
+ {t:'Siêu xe odk9rp', u:'https://th.wallhaven.cc/lg/od/odk9rp.jpg', fu:'https://w.wallhaven.cc/full/od/wallhaven-odk9rp.jpg', r:'3840x2400', c:'Siêu xe'},
+ {t:'Siêu xe 1jj79g', u:'https://th.wallhaven.cc/lg/1j/1jj79g.jpg', fu:'https://w.wallhaven.cc/full/1j/wallhaven-1jj79g.png', r:'2560x1600', c:'Siêu xe'},
+ {t:'Siêu xe 4v9wmm', u:'https://th.wallhaven.cc/lg/4v/4v9wmm.jpg', fu:'https://w.wallhaven.cc/full/4v/wallhaven-4v9wmm.jpg', r:'1600x1200', c:'Siêu xe'},
+ {t:'Siêu xe 0qdr35', u:'https://th.wallhaven.cc/lg/0q/0qdr35.jpg', fu:'https://w.wallhaven.cc/full/0q/wallhaven-0qdr35.jpg', r:'1920x1200', c:'Siêu xe'},
+ {t:'Siêu xe zxx5po', u:'https://th.wallhaven.cc/lg/zx/zxx5po.jpg', fu:'https://w.wallhaven.cc/full/zx/wallhaven-zxx5po.jpg', r:'4054x2285', c:'Siêu xe'},
+ {t:'Thiên nhiên k89mq1', u:'https://th.wallhaven.cc/lg/k8/k89mq1.jpg', fu:'https://w.wallhaven.cc/full/k8/wallhaven-k89mq1.jpg', r:'6000x4000', c:'Thiên nhiên'},
+ {t:'Thiên nhiên nem7gl', u:'https://th.wallhaven.cc/lg/ne/nem7gl.jpg', fu:'https://w.wallhaven.cc/full/ne/wallhaven-nem7gl.jpg', r:'2048x1367', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 4y6g67', u:'https://th.wallhaven.cc/lg/4y/4y6g67.jpg', fu:'https://w.wallhaven.cc/full/4y/wallhaven-4y6g67.jpg', r:'1920x1080', c:'Thiên nhiên'},
+ {t:'Thiên nhiên eox79r', u:'https://th.wallhaven.cc/lg/eo/eox79r.jpg', fu:'https://w.wallhaven.cc/full/eo/wallhaven-eox79r.jpg', r:'4918x2848', c:'Thiên nhiên'},
+ {t:'Thiên nhiên gjep3d', u:'https://th.wallhaven.cc/lg/gj/gjep3d.jpg', fu:'https://w.wallhaven.cc/full/gj/wallhaven-gjep3d.jpg', r:'2560x1707', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 1p3l13', u:'https://th.wallhaven.cc/lg/1p/1p3l13.jpg', fu:'https://w.wallhaven.cc/full/1p/wallhaven-1p3l13.jpg', r:'1920x1279', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 95jx2w', u:'https://th.wallhaven.cc/lg/95/95jx2w.jpg', fu:'https://w.wallhaven.cc/full/95/wallhaven-95jx2w.jpg', r:'1920x1080', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 0w9wop', u:'https://th.wallhaven.cc/lg/0w/0w9wop.jpg', fu:'https://w.wallhaven.cc/full/0w/wallhaven-0w9wop.jpg', r:'1920x1080', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 76zvpe', u:'https://th.wallhaven.cc/lg/76/76zvpe.jpg', fu:'https://w.wallhaven.cc/full/76/wallhaven-76zvpe.jpg', r:'2560x1600', c:'Thiên nhiên'},
+ {t:'Thiên nhiên nkgo7d', u:'https://th.wallhaven.cc/lg/nk/nkgo7d.jpg', fu:'https://w.wallhaven.cc/full/nk/wallhaven-nkgo7d.jpg', r:'2560x1600', c:'Thiên nhiên'},
+ {t:'Thiên nhiên r7om9m', u:'https://th.wallhaven.cc/lg/r7/r7om9m.jpg', fu:'https://w.wallhaven.cc/full/r7/wallhaven-r7om9m.jpg', r:'4608x2592', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 8gx2yo', u:'https://th.wallhaven.cc/lg/8g/8gx2yo.jpg', fu:'https://w.wallhaven.cc/full/8g/wallhaven-8gx2yo.jpg', r:'6240x4068', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 458267', u:'https://th.wallhaven.cc/lg/45/458267.jpg', fu:'https://w.wallhaven.cc/full/45/wallhaven-458267.jpg', r:'3542x2532', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 835j3o', u:'https://th.wallhaven.cc/lg/83/835j3o.jpg', fu:'https://w.wallhaven.cc/full/83/wallhaven-835j3o.jpg', r:'1920x1200', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 48p29j', u:'https://th.wallhaven.cc/lg/48/48p29j.jpg', fu:'https://w.wallhaven.cc/full/48/wallhaven-48p29j.jpg', r:'1920x1080', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 49z79w', u:'https://th.wallhaven.cc/lg/49/49z79w.jpg', fu:'https://w.wallhaven.cc/full/49/wallhaven-49z79w.jpg', r:'1920x1080', c:'Thiên nhiên'},
+ {t:'Thiên nhiên vm9vg5', u:'https://th.wallhaven.cc/lg/vm/vm9vg5.jpg', fu:'https://w.wallhaven.cc/full/vm/wallhaven-vm9vg5.jpg', r:'1920x1200', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 497pld', u:'https://th.wallhaven.cc/lg/49/497pld.jpg', fu:'https://w.wallhaven.cc/full/49/wallhaven-497pld.jpg', r:'1920x1080', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 45x6d7', u:'https://th.wallhaven.cc/lg/45/45x6d7.jpg', fu:'https://w.wallhaven.cc/full/45/wallhaven-45x6d7.jpg', r:'1920x1080', c:'Thiên nhiên'},
+ {t:'Thiên nhiên vmkjqm', u:'https://th.wallhaven.cc/lg/vm/vmkjqm.jpg', fu:'https://w.wallhaven.cc/full/vm/wallhaven-vmkjqm.jpg', r:'2560x1600', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 42p3y6', u:'https://th.wallhaven.cc/lg/42/42p3y6.jpg', fu:'https://w.wallhaven.cc/full/42/wallhaven-42p3y6.jpg', r:'2048x1280', c:'Thiên nhiên'},
+ {t:'Thiên nhiên lq38el', u:'https://th.wallhaven.cc/lg/lq/lq38el.jpg', fu:'https://w.wallhaven.cc/full/lq/wallhaven-lq38el.jpg', r:'1920x1200', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 95mpq1', u:'https://th.wallhaven.cc/lg/95/95mpq1.jpg', fu:'https://w.wallhaven.cc/full/95/wallhaven-95mpq1.jpg', r:'1920x1200', c:'Thiên nhiên'},
+ {t:'Thiên nhiên lqzevl', u:'https://th.wallhaven.cc/lg/lq/lqzevl.jpg', fu:'https://w.wallhaven.cc/full/lq/wallhaven-lqzevl.jpg', r:'1920x1080', c:'Thiên nhiên'},
+ {t:'Thiên nhiên lmoqqr', u:'https://th.wallhaven.cc/lg/lm/lmoqqr.jpg', fu:'https://w.wallhaven.cc/full/lm/wallhaven-lmoqqr.jpg', r:'2560x1462', c:'Thiên nhiên'},
+ {t:'Thiên nhiên zm6l2j', u:'https://th.wallhaven.cc/lg/zm/zm6l2j.jpg', fu:'https://w.wallhaven.cc/full/zm/wallhaven-zm6l2j.jpg', r:'2560x1440', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 42p3y6', u:'https://th.wallhaven.cc/lg/42/42p3y6.jpg', fu:'https://w.wallhaven.cc/full/42/wallhaven-42p3y6.jpg', r:'2048x1280', c:'Thiên nhiên'},
+ {t:'Thiên nhiên r72oj1', u:'https://th.wallhaven.cc/lg/r7/r72oj1.jpg', fu:'https://w.wallhaven.cc/full/r7/wallhaven-r72oj1.jpg', r:'1920x1080', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 1jkvew', u:'https://th.wallhaven.cc/lg/1j/1jkvew.jpg', fu:'https://w.wallhaven.cc/full/1j/wallhaven-1jkvew.jpg', r:'2560x1718', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 4dm9dj', u:'https://th.wallhaven.cc/lg/4d/4dm9dj.jpg', fu:'https://w.wallhaven.cc/full/4d/wallhaven-4dm9dj.jpg', r:'4470x2980', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 481ox2', u:'https://th.wallhaven.cc/lg/48/481ox2.jpg', fu:'https://w.wallhaven.cc/full/48/wallhaven-481ox2.jpg', r:'2560x1600', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 0qkwe7', u:'https://th.wallhaven.cc/lg/0q/0qkwe7.jpg', fu:'https://w.wallhaven.cc/full/0q/wallhaven-0qkwe7.jpg', r:'2560x1600', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 4vd373', u:'https://th.wallhaven.cc/lg/4v/4vd373.jpg', fu:'https://w.wallhaven.cc/full/4v/wallhaven-4vd373.jpg', r:'1920x1440', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 8xk721', u:'https://th.wallhaven.cc/lg/8x/8xk721.jpg', fu:'https://w.wallhaven.cc/full/8x/wallhaven-8xk721.png', r:'1920x1080', c:'Thiên nhiên'},
+ {t:'Thiên nhiên nk6kxm', u:'https://th.wallhaven.cc/lg/nk/nk6kxm.jpg', fu:'https://w.wallhaven.cc/full/nk/wallhaven-nk6kxm.jpg', r:'1920x1200', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 4yy19g', u:'https://th.wallhaven.cc/lg/4y/4yy19g.jpg', fu:'https://w.wallhaven.cc/full/4y/wallhaven-4yy19g.jpg', r:'2048x1365', c:'Thiên nhiên'},
+ {t:'Thiên nhiên vmgejm', u:'https://th.wallhaven.cc/lg/vm/vmgejm.jpg', fu:'https://w.wallhaven.cc/full/vm/wallhaven-vmgejm.jpg', r:'2048x1365', c:'Thiên nhiên'},
+ {t:'Thiên nhiên nmgqky', u:'https://th.wallhaven.cc/lg/nm/nmgqky.jpg', fu:'https://w.wallhaven.cc/full/nm/wallhaven-nmgqky.jpg', r:'1920x1080', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 8x19wo', u:'https://th.wallhaven.cc/lg/8x/8x19wo.jpg', fu:'https://w.wallhaven.cc/full/8x/wallhaven-8x19wo.jpg', r:'3840x2400', c:'Thiên nhiên'},
+ {t:'Thiên nhiên yj86rd', u:'https://th.wallhaven.cc/lg/yj/yj86rd.jpg', fu:'https://w.wallhaven.cc/full/yj/wallhaven-yj86rd.jpg', r:'1695x1113', c:'Thiên nhiên'},
+ {t:'Thiên nhiên ox9zx5', u:'https://th.wallhaven.cc/lg/ox/ox9zx5.jpg', fu:'https://w.wallhaven.cc/full/ox/wallhaven-ox9zx5.jpg', r:'2048x1365', c:'Thiên nhiên'},
+ {t:'Thiên nhiên lqjzpl', u:'https://th.wallhaven.cc/lg/lq/lqjzpl.jpg', fu:'https://w.wallhaven.cc/full/lq/wallhaven-lqjzpl.jpg', r:'1920x1200', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 01lyjg', u:'https://th.wallhaven.cc/lg/01/01lyjg.jpg', fu:'https://w.wallhaven.cc/full/01/wallhaven-01lyjg.jpg', r:'1920x1200', c:'Thiên nhiên'},
+ {t:'Thiên nhiên nmg519', u:'https://th.wallhaven.cc/lg/nm/nmg519.jpg', fu:'https://w.wallhaven.cc/full/nm/wallhaven-nmg519.jpg', r:'1920x1200', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 458267', u:'https://th.wallhaven.cc/lg/45/458267.jpg', fu:'https://w.wallhaven.cc/full/45/wallhaven-458267.jpg', r:'3542x2532', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 5ww718', u:'https://th.wallhaven.cc/lg/5w/5ww718.jpg', fu:'https://w.wallhaven.cc/full/5w/wallhaven-5ww718.jpg', r:'2048x1417', c:'Thiên nhiên'},
+ {t:'Thiên nhiên nm8zmy', u:'https://th.wallhaven.cc/lg/nm/nm8zmy.jpg', fu:'https://w.wallhaven.cc/full/nm/wallhaven-nm8zmy.jpg', r:'2047x1137', c:'Thiên nhiên'},
+ {t:'Thiên nhiên wqewpq', u:'https://th.wallhaven.cc/lg/wq/wqewpq.jpg', fu:'https://w.wallhaven.cc/full/wq/wallhaven-wqewpq.jpg', r:'2000x1267', c:'Thiên nhiên'},
+
+ {t:'Thiên nhiên zx26jw', u:'https://th.wallhaven.cc/lg/zx/zx26jw.jpg', fu:'https://w.wallhaven.cc/full/zx/wallhaven-zx26jw.jpg', r:'1920x1080', c:'Thiên nhiên'},
+ {t:'Thiên nhiên l3d55y', u:'https://th.wallhaven.cc/lg/l3/l3d55y.jpg', fu:'https://w.wallhaven.cc/full/l3/wallhaven-l3d55y.jpg', r:'1920x1080', c:'Thiên nhiên'},
+ {t:'Thiên nhiên eogwdr', u:'https://th.wallhaven.cc/lg/eo/eogwdr.jpg', fu:'https://w.wallhaven.cc/full/eo/wallhaven-eogwdr.jpg', r:'2048x1365', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 49d3pk', u:'https://th.wallhaven.cc/lg/49/49d3pk.jpg', fu:'https://w.wallhaven.cc/full/49/wallhaven-49d3pk.jpg', r:'2560x1600', c:'Thiên nhiên'},
+ {t:'Thiên nhiên v9y8wm', u:'https://th.wallhaven.cc/lg/v9/v9y8wm.jpg', fu:'https://w.wallhaven.cc/full/v9/wallhaven-v9y8wm.jpg', r:'1920x1080', c:'Thiên nhiên'},
+ {t:'Thiên nhiên vmove8', u:'https://th.wallhaven.cc/lg/vm/vmove8.jpg', fu:'https://w.wallhaven.cc/full/vm/wallhaven-vmove8.jpg', r:'2048x1152', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 2kek7x', u:'https://th.wallhaven.cc/lg/2k/2kek7x.jpg', fu:'https://w.wallhaven.cc/full/2k/wallhaven-2kek7x.jpg', r:'2560x2048', c:'Thiên nhiên'},
+ {t:'Thiên nhiên wql37q', u:'https://th.wallhaven.cc/lg/wq/wql37q.jpg', fu:'https://w.wallhaven.cc/full/wq/wallhaven-wql37q.jpg', r:'1920x1080', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 1j96z1', u:'https://th.wallhaven.cc/lg/1j/1j96z1.jpg', fu:'https://w.wallhaven.cc/full/1j/wallhaven-1j96z1.jpg', r:'6402x3601', c:'Thiên nhiên'},
+ {t:'Thiên nhiên d5kgrm', u:'https://th.wallhaven.cc/lg/d5/d5kgrm.jpg', fu:'https://w.wallhaven.cc/full/d5/wallhaven-d5kgrm.png', r:'1366x768', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 47rqj3', u:'https://th.wallhaven.cc/lg/47/47rqj3.jpg', fu:'https://w.wallhaven.cc/full/47/wallhaven-47rqj3.jpg', r:'1920x1200', c:'Thiên nhiên'},
+ {t:'Thiên nhiên lm1x6p', u:'https://th.wallhaven.cc/lg/lm/lm1x6p.jpg', fu:'https://w.wallhaven.cc/full/lm/wallhaven-lm1x6p.jpg', r:'2500x1666', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 8xj9mo', u:'https://th.wallhaven.cc/lg/8x/8xj9mo.jpg', fu:'https://w.wallhaven.cc/full/8x/wallhaven-8xj9mo.jpg', r:'4256x2832', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 43wy5d', u:'https://th.wallhaven.cc/lg/43/43wy5d.jpg', fu:'https://w.wallhaven.cc/full/43/wallhaven-43wy5d.jpg', r:'2048x1365', c:'Thiên nhiên'},
+ {t:'Thiên nhiên vmmyjp', u:'https://th.wallhaven.cc/lg/vm/vmmyjp.jpg', fu:'https://w.wallhaven.cc/full/vm/wallhaven-vmmyjp.jpg', r:'2048x1366', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 4xgkqd', u:'https://th.wallhaven.cc/lg/4x/4xgkqd.jpg', fu:'https://w.wallhaven.cc/full/4x/wallhaven-4xgkqd.jpg', r:'2560x1600', c:'Thiên nhiên'},
+ {t:'Thiên nhiên ym6grd', u:'https://th.wallhaven.cc/lg/ym/ym6grd.jpg', fu:'https://w.wallhaven.cc/full/ym/wallhaven-ym6grd.jpg', r:'1600x1200', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 1jymd9', u:'https://th.wallhaven.cc/lg/1j/1jymd9.jpg', fu:'https://w.wallhaven.cc/full/1j/wallhaven-1jymd9.jpg', r:'4288x2848', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 47j6my', u:'https://th.wallhaven.cc/lg/47/47j6my.jpg', fu:'https://w.wallhaven.cc/full/47/wallhaven-47j6my.jpg', r:'1920x1080', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 019wx3', u:'https://th.wallhaven.cc/lg/01/019wx3.jpg', fu:'https://w.wallhaven.cc/full/01/wallhaven-019wx3.jpg', r:'4563x3045', c:'Thiên nhiên'},
+ {t:'Thiên nhiên j3dm6y', u:'https://th.wallhaven.cc/lg/j3/j3dm6y.jpg', fu:'https://w.wallhaven.cc/full/j3/wallhaven-j3dm6y.jpg', r:'1920x1080', c:'Thiên nhiên'},
+ {t:'Thiên nhiên zxwk2w', u:'https://th.wallhaven.cc/lg/zx/zxwk2w.jpg', fu:'https://w.wallhaven.cc/full/zx/wallhaven-zxwk2w.jpg', r:'1920x1080', c:'Thiên nhiên'},
+ {t:'Thiên nhiên 0jlqqy', u:'https://th.wallhaven.cc/lg/0j/0jlqqy.jpg', fu:'https://w.wallhaven.cc/full/0j/wallhaven-0jlqqy.jpg', r:'1600x1200', c:'Thiên nhiên'},
+ {t:'Thiên nhiên n66z1x', u:'https://th.wallhaven.cc/lg/n6/n66z1x.jpg', fu:'https://w.wallhaven.cc/full/n6/wallhaven-n66z1x.jpg', r:'1920x1080', c:'Thiên nhiên'},
+ {t:'Siêu xe 4l35qy', u:'https://th.wallhaven.cc/lg/4l/4l35qy.jpg', fu:'https://w.wallhaven.cc/full/4l/wallhaven-4l35qy.jpg', r:'1920x1080', c:'Siêu xe'},
+ {t:'Siêu xe 426xp6', u:'https://th.wallhaven.cc/lg/42/426xp6.jpg', fu:'https://w.wallhaven.cc/full/42/wallhaven-426xp6.jpg', r:'1920x1200', c:'Siêu xe'},
+ {t:'Siêu xe dpqqvg', u:'https://th.wallhaven.cc/lg/dp/dpqqvg.jpg', fu:'https://w.wallhaven.cc/full/dp/wallhaven-dpqqvg.jpg', r:'3402x2268', c:'Siêu xe'},
+ {t:'Siêu xe x1qqj3', u:'https://th.wallhaven.cc/lg/x1/x1qqj3.jpg', fu:'https://w.wallhaven.cc/full/x1/wallhaven-x1qqj3.jpg', r:'1920x1080', c:'Siêu xe'},
+ {t:'Siêu xe 01gljg', u:'https://th.wallhaven.cc/lg/01/01gljg.jpg', fu:'https://w.wallhaven.cc/full/01/wallhaven-01gljg.jpg', r:'1920x1200', c:'Siêu xe'},
+ {t:'Siêu xe 0jv525', u:'https://th.wallhaven.cc/lg/0j/0jv525.jpg', fu:'https://w.wallhaven.cc/full/0j/wallhaven-0jv525.jpg', r:'1920x1200', c:'Siêu xe'},
+ {t:'Siêu xe oxvo9p', u:'https://th.wallhaven.cc/lg/ox/oxvo9p.jpg', fu:'https://w.wallhaven.cc/full/ox/wallhaven-oxvo9p.jpg', r:'3840x2160', c:'Siêu xe'},
+ {t:'Siêu xe 6oz6yw', u:'https://th.wallhaven.cc/lg/6o/6oz6yw.jpg', fu:'https://w.wallhaven.cc/full/6o/wallhaven-6oz6yw.jpg', r:'3840x2160', c:'Siêu xe'},
+ {t:'Siêu xe y8rl2x', u:'https://th.wallhaven.cc/lg/y8/y8rl2x.jpg', fu:'https://w.wallhaven.cc/full/y8/wallhaven-y8rl2x.jpg', r:'3840x2560', c:'Siêu xe'},
+ {t:'Siêu xe zmj5kv', u:'https://th.wallhaven.cc/lg/zm/zmj5kv.jpg', fu:'https://w.wallhaven.cc/full/zm/wallhaven-zmj5kv.jpg', r:'7500x5000', c:'Siêu xe'},
+ {t:'Siêu xe dgod8j', u:'https://th.wallhaven.cc/lg/dg/dgod8j.jpg', fu:'https://w.wallhaven.cc/full/dg/wallhaven-dgod8j.jpg', r:'1680x1050', c:'Siêu xe'},
+ {t:'Siêu xe 289o9m', u:'https://th.wallhaven.cc/lg/28/289o9m.jpg', fu:'https://w.wallhaven.cc/full/28/wallhaven-289o9m.jpg', r:'3840x2160', c:'Siêu xe'},
+ {t:'Siêu xe 0jv5p0', u:'https://th.wallhaven.cc/lg/0j/0jv5p0.jpg', fu:'https://w.wallhaven.cc/full/0j/wallhaven-0jv5p0.jpg', r:'2048x1536', c:'Siêu xe'},
+ {t:'Siêu xe ox35em', u:'https://th.wallhaven.cc/lg/ox/ox35em.jpg', fu:'https://w.wallhaven.cc/full/ox/wallhaven-ox35em.png', r:'3840x2160', c:'Siêu xe'},
+ {t:'Siêu xe 1kdqo9', u:'https://th.wallhaven.cc/lg/1k/1kdqo9.jpg', fu:'https://w.wallhaven.cc/full/1k/wallhaven-1kdqo9.jpg', r:'1920x1080', c:'Siêu xe'},
+ {t:'Siêu xe 45xyl3', u:'https://th.wallhaven.cc/lg/45/45xyl3.jpg', fu:'https://w.wallhaven.cc/full/45/wallhaven-45xyl3.jpg', r:'1500x1000', c:'Siêu xe'},
+ {t:'Siêu xe odlw15', u:'https://th.wallhaven.cc/lg/od/odlw15.jpg', fu:'https://w.wallhaven.cc/full/od/wallhaven-odlw15.jpg', r:'2560x1440', c:'Siêu xe'},
+ {t:'Siêu xe k91qg6', u:'https://th.wallhaven.cc/lg/k9/k91qg6.jpg', fu:'https://w.wallhaven.cc/full/k9/wallhaven-k91qg6.jpg', r:'2560x1600', c:'Siêu xe'},
+ {t:'Siêu xe kwmvgd', u:'https://th.wallhaven.cc/lg/kw/kwmvgd.jpg', fu:'https://w.wallhaven.cc/full/kw/wallhaven-kwmvgd.jpg', r:'3840x2160', c:'Siêu xe'},
+ {t:'Siêu xe lq91dr', u:'https://th.wallhaven.cc/lg/lq/lq91dr.jpg', fu:'https://w.wallhaven.cc/full/lq/wallhaven-lq91dr.jpg', r:'2880x1800', c:'Siêu xe'},
+ {t:'Siêu xe e73p98', u:'https://th.wallhaven.cc/lg/e7/e73p98.jpg', fu:'https://w.wallhaven.cc/full/e7/wallhaven-e73p98.jpg', r:'2800x1868', c:'Siêu xe'},
+ {t:'Siêu xe 4o7wz9', u:'https://th.wallhaven.cc/lg/4o/4o7wz9.jpg', fu:'https://w.wallhaven.cc/full/4o/wallhaven-4o7wz9.jpg', r:'1920x1200', c:'Siêu xe'},
+ {t:'Siêu xe 4xgdwl', u:'https://th.wallhaven.cc/lg/4x/4xgdwl.jpg', fu:'https://w.wallhaven.cc/full/4x/wallhaven-4xgdwl.jpg', r:'3840x2160', c:'Siêu xe'},
+ {t:'Siêu xe xlk3p3', u:'https://th.wallhaven.cc/lg/xl/xlk3p3.jpg', fu:'https://w.wallhaven.cc/full/xl/wallhaven-xlk3p3.jpg', r:'2500x1310', c:'Siêu xe'},
+
+ {id:'w05',t:'Hồ núi sương mù 4K',r:'4K',c:'Thiên nhiên'},
+ {id:'w02',t:'Trừu tượng sóng đen',r:'4K',c:'Trừu tượng'},
+ {id:'w06',t:'Trừu tượng đường viền đỏ',r:'4K',c:'Trừu tượng'},
+ {id:'w10',t:'Tinh vân xanh sâu thẳm',r:'4K',c:'Vũ trụ'},
+ {t:'Hố đen trạm vũ trụ',u:'https://kimi-web-img.kimi.ai/img/images2.alphacoders.com/c8a0bf990a511aabb9efc236b36f073a5faacae8.png',r:'1920×1080',c:'Vũ trụ'},
+ {id:'w15',t:'Thiên hà tím hồng',r:'4K',c:'Vũ trụ'},
+ {id:'w17',t:'Thiên hà xoắn ốc',r:'4K',c:'Vũ trụ'},
+ {id:'w03',t:'Thành phố dưới dải ngân hà',r:'4K',c:'Thành phố'},
+ {id:'w08',t:'Thành phố neon đêm',r:'4K',c:'Thành phố'},
+ {id:'w04',t:'Samurai chiều hoàng hôn',r:'4K',c:'Anime'},
+ {id:'w07',t:'Anime tia sét xanh',r:'4K',c:'Anime'},
+ {id:'w16',t:'Rừng hoàng hôn tối giản',r:'4K',c:'Tối giản'},
+ {id:'w09',t:'Núi mặt trứng pastel',r:'4K',c:'Tối giản'},
+ {id:'w11',t:'Sóng xanh lá tối giản',r:'4K',c:'Tối giản'},
+ {id:'w14',t:'Sóng tím tối giản',r:'4K',c:'Tối giản'},
+ {id:'w13',t:'Tàu vũ trụ tối giản',r:'4K',c:'Tối giản'},
+ {id:'w01',t:'Hồ sấm chớp hoàng hôn',r:'4K',c:'Thiên nhiên'},
+ {id:'w12',t:'Cây dưới dải ngân hà',r:'4K',c:'Thiên nhiên'},
+ {id:'w19',t:'Aurora cực quang hồ đêm',r:'4K',c:'Thiên nhiên'},
+ {id:'w23',t:'Aurora tuyết xanh thẳm',r:'4K',c:'Thiên nhiên'},
+ {t:'Hồ dưới cực quang tím',u:'https://kimi-web-img.kimi.ai/img/wallpaperswide.com/8bb00aebc6d006301a783c802189fea243a65e30.jpg',r:'1280×1280',c:'Thiên nhiên'},
+ {id:'w21',t:'Biển ngọc nhìn từ trên cao',r:'4K',c:'Thiên nhiên'},
+ {t:'Hoàng hôn bãi biển cam',u:'https://kimi-web-img.kimi.ai/img/www.shutterstock.com/2928f926feac5e0e1e0af164aae7610f048a646e.jpg',r:'461×280',c:'Thiên nhiên'},
+ {id:'w20',t:'Núi tuyết rừng thông bình minh',r:'4K',c:'Thiên nhiên'},
+ {id:'w22',t:'Thung lũng hồ xanh núi rừng',r:'4K',c:'Thiên nhiên'},
+ {id:'w26',t:'Thác nước rêu xanh',r:'4K',c:'Thiên nhiên'},
+ {id:'w29',t:'Thác Bản Giốc kỳ vĩ',r:'4K',c:'Thiên nhiên'},
+ {t:'Hang động ánh sáng thiên nhiên',u:'https://kimi-web-img.kimi.ai/img/static.vecteezy.com/c56d5014da61ed8aa4afb7ec9d84b1c55bd2f7c9.jpg',r:'1249×700',c:'Thiên nhiên'},
+ {id:'w18',t:'Cyberpunk thành phố neon',r:'4K',c:'Game'},
+ {id:'w24',t:'Cyberpunk cô gái cơ khí',r:'4K',c:'Game'},
+ {id:'w25',t:'Cyberpunk pixel city hồng',r:'4K',c:'Game'},
+ {id:'w28',t:'Rồng đỏ bay núi fantasy',r:'4K',c:'Game'},
+ {t:'Rồng epic cô gái lửa',u:'https://kimi-web-img.kimi.ai/img/wallpapers.com/028b5e8ec50d53be78e257c4c9f2f6a38d9bb0ab.jpg',r:'3840×2160',c:'Game'},
+ {id:'w31',t:'Siêu xe đêm mưa neon',r:'4K',c:'Game'},
+ {id:'w27',t:'Hoa đỏ nghệ thuật',r:'4K',c:'Thiên nhiên'},
+ {id:'w30',t:'Cúc họa mi nắng xuân',r:'4K',c:'Thiên nhiên'},
+ {id:'w32',t:'Hoa đỏ nền xanh sương',r:'4K',c:'Thiên nhiên'},
+ {t:'Hoa anh túc nền xanh ngọc',u:'https://kimi-web-img.kimi.ai/img/wallpapers-max.b-cdn.net/f67c276c920df55e5446ebfc43c9495217e235a5.jpg',r:'280×607',c:'Thiên nhiên'},
+ {id:'w33',t:'Rừng ma thuật bướm phát sáng',r:'3840×2160',c:'Huyền bí'},
+ {id:'w34',t:'Sấm sét tím cuồng bão',r:'3840×1528',c:'Hiện tượng'},
+ {id:'w35',t:'Núi lửa phun trào rực lửa',r:'3840×2560',c:'Hiện tượng'},
+ {id:'w36',t:'Tia sét xé đêm',r:'3840×1648',c:'Hiện tượng'},
+ {id:'w37',t:'Dung nham Hawaii gặp biển',r:'3840×2160',c:'Hiện tượng'},
+ {id:'w38',t:'Cây cổ thụ phát sáng huyền thoại',r:'3840×2160',c:'Huyền bí'},
+ {id:'w39',t:'Nhật thực vòng lửa',r:'3840×2400',c:'Hiện tượng'},
+ {id:'w40',t:'Rừng huyền ảo tím hồng',r:'3840×2195',c:'Huyền bí'},
+ {id:'w41',t:'Trăng máu nguyệt thực',r:'3840×2160',c:'Hiện tượng'},
+ {id:'w42',t:'Sét tím giữa mây đêm',r:'3840×2560',c:'Hiện tượng'},
+ {id:'w43',t:'Sa mạc dải ngân hà',r:'2688×3840',c:'Vũ trụ'},
+ {id:'w44',t:'Biển phát sáng hoàng hôn',r:'3840×2560',c:'Hiện tượng'},
+ {id:'w45',t:'Lâu đài bí ẩn đêm trăng',r:'3840×2880',c:'Huyền bí'},
+ {id:'w46',t:'Cá voi lặn đại dương 4K',r:'3840×2160',c:'Thiên nhiên'},
+ {id:'w47',t:'Ngân hà trên cồn cát',r:'3840×2839',c:'Vũ trụ'},
+ {id:'w48',t:'Vịnh biển phát sáng đêm sao',r:'3840×2150',c:'Hiện tượng'},
+ {id:'w49',t:'Cá hổ kình dưới ánh sáng',r:'3840×2159',c:'Thiên nhiên'},
+ {id:'w50',t:'Biển phát sáng bước chân',r:'3840×2160',c:'Hiện tượng'},
+ {id:'w51',t:'Lâu đài trăng đỏ bí ẩn',r:'3840×1920',c:'Huyền bí'}
+];
+let active = '', favs = JSON.parse(localStorage.getItem('w4k_favs')||'[]'), cur = [];
+const grid = document.getElementById('grid'), empty = document.getElementById('empty');
+function srcOf(w){ return w.id ? IMGS[w.id] : w.u }
+
+// render chips
+const chipsEl = document.getElementById('chips');
+CATS.forEach(c=>{
+  const d = document.createElement('div');
+  d.className='chip'+(c.q===active?' active':'');
+  d.textContent=c.n; d.onclick=()=>{active=c.q;document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));d.classList.add('active');load();};
+  chipsEl.appendChild(d);
+});
+
+function esc(s){return String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
+
+function cardHTML(w, i){
+  const fav = favs.some(f=>f.key===w.key);
+  return `<div class="card" data-i="${i}">
+    <img loading="lazy" decoding="async" src="${srcOf(w)}" alt="${esc(w.t)}" onerror="this.parentElement.style.display='none'">
+    <div class="badge">4K</div>
+    <button class="fav ${fav?'on':''}" data-fav="${i}">${fav?'♥':'♡'}</button>
+    <div class="info"><b>${esc(w.t)}</b><span>${esc(w.c||'')}</span></div>
+  </div>`;
+}
+
+function matchLocal(q){
+  if(!q) return LOCAL.slice();
+  const cat = CATS.find(x => x.q === q);
+  if(cat && cat.n !== 'Tất cả' && cat.n !== 'Yêu thích') {
+    return LOCAL.filter(w => w.c === cat.n);
+  }
+  const qStr = q.toLowerCase();
+  return LOCAL.filter(w => (w.c+' '+w.t).toLowerCase().includes(qStr));
+}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function load(){
+  empty.style.display='none';
+  if(active==='__fav'){
+    cur = favs.map(f=> f.id ? {...(LOCAL.find(x=>x.id===f.id)||f), key:f.key} : f);
+  } else {
+    const local = matchLocal(active).map(w=>({...w, key:w.id||w.u}));
+    cur = shuffle(local);
+  }
+  if(!cur.length){ grid.innerHTML=''; empty.style.display='block'; return; }
+  grid.innerHTML = cur.map((w,i)=>cardHTML(w,i)).join('');
+}
+
+grid.addEventListener('click', e=>{
+  const fb = e.target.closest('[data-fav]');
+  if(fb){ e.stopPropagation(); toggleFav(+fb.dataset.fav); return; }
+  const card = e.target.closest('.card');
+  if(card) openModal(+card.dataset.i);
+});
+
+function toggleFav(i){
+  const w = cur[i]; if(!w) return;
+  const j = favs.findIndex(f=>f.key===w.key);
+  if(j>=0) favs.splice(j,1); else favs.push({key:w.key, id:w.id, t:w.t, r:'4K', u:w.u, c:w.c});
+  localStorage.setItem('w4k_favs',JSON.stringify(favs));
+  if(active==='__fav') load(); else load();
+}
+
+async function forceDownload(e, url, filename) {
+  e.preventDefault();
+  const btn = e.currentTarget;
+  const oldText = btn.innerHTML;
+  btn.innerHTML = '⏳ Đang tải...';
+  btn.style.pointerEvents = 'none';
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error();
+    const blob = await res.blob();
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(a.href);
+  } catch(err) {
+    window.open(url, '_blank');
+  }
+  btn.innerHTML = oldText;
+  btn.style.pointerEvents = 'auto';
+}
+
+function openModal(i){
+  const w = cur[i]; if(!w) return;
+  document.getElementById('mimg').src = srcOf(w);
+  document.getElementById('mtitle').textContent = w.t;
+  document.getElementById('mres').textContent = 'Độ phân giải: 4K (3840px)';
+  const dl = document.getElementById('mdl');
+  dl.href = w.fu || w.u || srcOf(w);
+  dl.setAttribute('download', (w.t||'wallpaper') + '.jpg');
+  dl.onclick = (e) => forceDownload(e, dl.href, dl.getAttribute('download'));
+  document.getElementById('mopen').href = w.fu || w.u || '#';
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter'){active=e.target.value;load();}});
+
+load();
+</script>
+</body>
+</html>

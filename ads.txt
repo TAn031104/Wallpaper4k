@@ -1,0 +1,3 @@
+google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+# Thay thế pub-0000000000000000 bằng ID Publisher của bạn
+# Khai báo các mạng quảng cáo khác (Adsterra, v.v.) tại đây

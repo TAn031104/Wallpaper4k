@@ -1,0 +1,10 @@
+# Bỏ qua các file nháp (tạm thời) sinh ra trong quá trình cào dữ liệu
+massive_wallpapers.txt
+new_wallpapers.txt
+# Nếu có file log hoặc cache python
+__pycache__/
+*.pyc
+*.log
+
+# Ngoại lệ: Bắt buộc phải giữ lại ads.txt để kiếm tiền!
+!ads.txt
